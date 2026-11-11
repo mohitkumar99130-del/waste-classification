@@ -1,0 +1,6 @@
+{
+  "appId": "com.ecovision.app",
+  "appName": "EcoVision",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

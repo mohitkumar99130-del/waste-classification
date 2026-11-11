@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Camera Input</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Enter Your Camera IP</h1>
+    <form method="POST" action="{{ url_for('camera') }}">
+      <input type="url" name="camera_ip" placeholder="http://192.168.x.x:8080/video" 
+             value="{{ camera_ip }}" required>
+      <button type="submit" class="btn">Start Detection</button>
+    </form>
+
+    <h2>Live Camera Preview</h2>
+    <video id="cameraPreview" width="640" height="480" autoplay controls></video>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

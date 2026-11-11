@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Waste Detection Project</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Smart Waste Detection</h1>
+    <p class="subtitle">Team Project by <b>Arunesh, Ronak, Yash, and Mohit</b></p>
+    <p class="details">Hackathon 2025 | Real-time Waste Classification with YOLO + Deep Learning</p>
+
+    <!-- 🔘 Button to go to camera page -->
+    <a href="/camera" class="btn">Go to Camera Input</a>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

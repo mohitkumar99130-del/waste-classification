@@ -1,0 +1,4 @@
+train: D:/downloads/hackathon project/waste project/yolo_dataset/images/train
+val:   D:/downloads/hackathon project/waste project/yolo_dataset/images/val
+nc:  N   # number of classes
+names: ['plastic_bottles','wood_waste','paper', ...]  # in same order as label indices used in annotations
