@@ -1,0 +1,411 @@
+{
+  "method": {
+    "baseline": "ecovision-v2 @ 77110af8c5a40bcbd4e6a6250fdef83e31e03659",
+    "single_candidates": [
+      "same MobileNetV2 frozen encoder exported to TensorFlow Lite",
+      "MobileNetV3Small alpha 1.0 ImageNet feature extractor at 160 pixels plus refit logistic head"
+    ],
+    "training": "same 2115 images; same excluded v2 validation and holdout IDs",
+    "selection": "Choose using fixed 405-image validation only; V3 cannot replace V2 unless strict known-group validation improves by >= 2 pp, proxy-unknown false decisions do not rise above 3 pp, and runtime faster. A numerically equivalent MobileNetV2 export is eligible if final decisions agree >=99%, accuracy is retained on both locked tests (noninferiority margin 1 pp) and warm p50 latency is >=20% lower. Do not choose a threshold or retry models after seeing the locked tests.",
+    "locked_sets": "240 prior six-known-class JPEG80 examples plus 180 newly locked, stratified 20 per RealWaste material class, excluding previous train, validation, held-out/composite/pilot IDs, and perceptual neighbors <=3 bits from previous training/validation and each other.",
+    "scope": "local CPU no transport, separate browser-to-API tests; new RealWaste split is same corpus so not an external field performance claim; label Unknown selected by taxonomy and model confidence, never true correctness guarantee."
+  },
+  "validation": {
+    "baseline": {
+      "known_accuracy": 0.9079365079365079,
+      "unknown_false_accept": 0.15555555555555556,
+      "group_macro_recall": 0.8864197530864197,
+      "material_accuracy": 0.8123456790123457,
+      "known_coverage": 0.9238095238095239,
+      "p50_encoder_ms": 18.986547000167775
+    },
+    "exports": {
+      "float": {
+        "known_accuracy": 0.9079365079365079,
+        "unknown_false_accept": 0.15555555555555556,
+        "group_macro_recall": 0.8864197530864197,
+        "material_accuracy": 0.8123456790123457,
+        "known_coverage": 0.9238095238095239,
+        "max_feature_delta": 3.4809112548828125e-05,
+        "max_probability_delta": 1.0669231414794922e-05,
+        "median_encoder_ms": 6.295622999459738,
+        "asset_bytes": 8862032
+      },
+      "half": {
+        "known_accuracy": 0.9047619047619048,
+        "unknown_false_accept": 0.15555555555555556,
+        "group_macro_recall": 0.8851851851851852,
+        "material_accuracy": 0.8123456790123457,
+        "known_coverage": 0.9206349206349206,
+        "max_feature_delta": 0.11713886260986328,
+        "max_probability_delta": 0.040440261363983154,
+        "median_encoder_ms": 6.216310000127123,
+        "asset_bytes": 4460392
+      }
+    },
+    "v3": {
+      "known_accuracy": 0.8984126984126984,
+      "unknown_false_accept": 0.13333333333333333,
+      "group_macro_recall": 0.8870370370370371,
+      "material_accuracy": 0.7679012345679013,
+      "known_coverage": 0.9396825396825397,
+      "cut": 0.58,
+      "l2": 0.003,
+      "backbone_parameters": 939120,
+      "median_encoder_ms": 0.9493009993093438,
+      "asset_bytes": 1895064,
+      "weights_sha256": "002803a73df2ab65425267ee2082d1ec213b6aa9716f19ac1a1ed5361239c5f6"
+    }
+  },
+  "locked": {
+    "first_single_call_ms": [
+      6555.024762000357,
+      71.48294400030863
+    ],
+    "prior240": {
+      "summary": {
+        "baseline": {
+          "n": 240,
+          "known_n": 240,
+          "strict_known_correct": 203,
+          "known_wrong_nonabstain": 3,
+          "known_abstain": 34,
+          "unknown_n": 0,
+          "unknown_false_accept": 0,
+          "p50_ms": 18.530720000399015,
+          "p95_ms": 23.953201600397723,
+          "confusion": {
+            "0": [
+              103,
+              1,
+              16
+            ],
+            "1": [
+              2,
+              100,
+              18
+            ],
+            "2": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "candidate": {
+          "n": 240,
+          "known_n": 240,
+          "strict_known_correct": 203,
+          "known_wrong_nonabstain": 3,
+          "known_abstain": 34,
+          "unknown_n": 0,
+          "unknown_false_accept": 0,
+          "p50_ms": 8.973204000085389,
+          "p95_ms": 12.050123050357797,
+          "confusion": {
+            "0": [
+              103,
+              1,
+              16
+            ],
+            "1": [
+              2,
+              100,
+              18
+            ],
+            "2": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "agreement": 1.0
+      }
+    },
+    "new180": {
+      "summary": {
+        "baseline": {
+          "n": 180,
+          "known_n": 140,
+          "strict_known_correct": 122,
+          "known_wrong_nonabstain": 6,
+          "known_abstain": 12,
+          "unknown_n": 40,
+          "unknown_false_accept": 7,
+          "p50_ms": 18.80407299995568,
+          "p95_ms": 30.836840900474215,
+          "confusion": {
+            "0": [
+              74,
+              3,
+              3
+            ],
+            "1": [
+              3,
+              48,
+              9
+            ],
+            "2": [
+              5,
+              2,
+              33
+            ]
+          }
+        },
+        "candidate": {
+          "n": 180,
+          "known_n": 140,
+          "strict_known_correct": 122,
+          "known_wrong_nonabstain": 6,
+          "known_abstain": 12,
+          "unknown_n": 40,
+          "unknown_false_accept": 7,
+          "p50_ms": 9.380823999435961,
+          "p95_ms": 16.36952144958738,
+          "confusion": {
+            "0": [
+              74,
+              3,
+              3
+            ],
+            "1": [
+              3,
+              48,
+              9
+            ],
+            "2": [
+              5,
+              2,
+              33
+            ]
+          }
+        },
+        "agreement": 1.0
+      }
+    },
+    "guided72": {
+      "baseline": {
+        "tp": 22,
+        "fp": 1,
+        "fn": 14,
+        "tn": 35,
+        "p50_ms": 34.944571000778524
+      },
+      "candidate": {
+        "tp": 22,
+        "fp": 1,
+        "fn": 14,
+        "tn": 35,
+        "p50_ms": 16.561071000069205
+      },
+      "agreement": 1.0
+    },
+    "external_trashnet144": {
+      "summary": {
+        "baseline": {
+          "n": 144,
+          "known_n": 120,
+          "strict_known_correct": 95,
+          "known_wrong_nonabstain": 11,
+          "known_abstain": 14,
+          "unknown_n": 24,
+          "unknown_false_accept": 20,
+          "p50_ms": 16.612802999588894,
+          "p95_ms": 21.088531200120993,
+          "confusion": {
+            "0": [
+              42,
+              2,
+              4
+            ],
+            "1": [
+              9,
+              53,
+              10
+            ],
+            "2": [
+              14,
+              6,
+              4
+            ]
+          }
+        },
+        "candidate": {
+          "n": 144,
+          "known_n": 120,
+          "strict_known_correct": 95,
+          "known_wrong_nonabstain": 11,
+          "known_abstain": 14,
+          "unknown_n": 24,
+          "unknown_false_accept": 20,
+          "p50_ms": 7.933091500035516,
+          "p95_ms": 11.251596349484315,
+          "confusion": {
+            "0": [
+              42,
+              2,
+              4
+            ],
+            "1": [
+              9,
+              53,
+              10
+            ],
+            "2": [
+              14,
+              6,
+              4
+            ]
+          }
+        },
+        "agreement": 1.0
+      }
+    },
+    "synthetic": {
+      "summary": {
+        "baseline": {
+          "n": 10,
+          "known_n": 0,
+          "strict_known_correct": 0,
+          "known_wrong_nonabstain": 0,
+          "known_abstain": 0,
+          "unknown_n": 10,
+          "unknown_false_accept": 8,
+          "p50_ms": 15.671157499582478,
+          "p95_ms": 28.638928800273785,
+          "confusion": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ],
+            "2": [
+              0,
+              8,
+              2
+            ]
+          }
+        },
+        "candidate": {
+          "n": 10,
+          "known_n": 0,
+          "strict_known_correct": 0,
+          "known_wrong_nonabstain": 0,
+          "known_abstain": 0,
+          "unknown_n": 10,
+          "unknown_false_accept": 1,
+          "p50_ms": 0.2335274998586101,
+          "p95_ms": 7.523748199855617,
+          "confusion": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ],
+            "2": [
+              0,
+              1,
+              9
+            ]
+          }
+        },
+        "agreement": 0.3
+      }
+    },
+    "nonwaste_controls": {
+      "summary": {
+        "baseline": {
+          "n": 2,
+          "known_n": 0,
+          "strict_known_correct": 0,
+          "known_wrong_nonabstain": 0,
+          "known_abstain": 0,
+          "unknown_n": 2,
+          "unknown_false_accept": 0,
+          "p50_ms": 20.432000999790034,
+          "p95_ms": 22.472513399861782,
+          "confusion": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ],
+            "2": [
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "candidate": {
+          "n": 2,
+          "known_n": 0,
+          "strict_known_correct": 0,
+          "known_wrong_nonabstain": 0,
+          "known_abstain": 0,
+          "unknown_n": 2,
+          "unknown_false_accept": 0,
+          "p50_ms": 12.141843500103278,
+          "p95_ms": 14.203664750129974,
+          "confusion": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ],
+            "2": [
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "agreement": 1.0
+      }
+    }
+  },
+  "browser_first_request": {
+    "v2": {
+      "samples_ms": [
+        1692.6776869995592,
+        1641.1390060002304,
+        1643.8804999997956
+      ],
+      "median_ms": 1643.8804999997956
+    },
+    "v2_1": {
+      "samples_ms": [
+        355.7190250003259,
+        359.3083409996325,
+        367.5178509993202
+      ],
+      "median_ms": 359.3083409996325
+    }
+  },
+  "artifact_sha256": {
+    "scene-encoder.tflite": "a892dc4576fc53987f924e9d72089f4f209386808e1544e95579d1299d5d27c1",
+    "scene-head.npz": "3d2e59d9d37bbc0188f5e37d826fc8533f8b77e3ff7e9ae8e4a219da8dce0b88",
+    "waste-v2.pt": "4ec86ad474106c1d4c268ac405f1cabbf6e437b7e4c9c63c2d0769f03ed544b6"
+  }
+}

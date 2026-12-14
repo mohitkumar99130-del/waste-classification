@@ -1,6 +1,6 @@
 # EcoVision AI · Waste Scanner
 
-EcoVision has two modes rather than forcing a general-purpose object detector to find every frame:
+EcoVision has three scan modes rather than forcing a general-purpose object detector to find every frame:
 
 - **Single item** estimates the waste group of one centered item. A calibrated waste-specific head can abstain. It is a frame estimate, never a fabricated bounding box.
 - **Two items (guided)** estimates one explicitly positioned item on each side. It is the preferred mode for a two-item demo.
@@ -36,6 +36,6 @@ uv run python -m unittest discover -s tests -v
 cd frontend && npm ci && npm run lint && npm run build
 ```
 
-Deploy the FastAPI project from the repo root, then the Vite project from `frontend`. The cloud function requires the existing large-Python-function setting. Verify both API modes and the frontend before switching traffic. See [release notes and benchmark methodology](docs/model-v2.md).
+Deploy the FastAPI project from the repo root, then the Vite project from `frontend`. The cloud function requires the existing large-Python-function setting. Verify both API modes and the frontend before switching traffic. See [v2.1 release and verification](docs/model-v2-1.md) and [baseline methodology](docs/model-v2.md).
 
 The original H5 backbone and code paths remain for provenance. `train_model.py`, `waste_detector_camera.py`, the archived Flask launcher in `project/`, and the original placeholder YOLO dataset YAML are legacy experiments, not enabled by the v2 web service. No improvement claim is made for those paths.

@@ -1,10 +1,13 @@
+import asyncio
 import base64
+import json
+from types import SimpleNamespace
 from io import BytesIO
 import unittest
 from unittest.mock import patch
 from fastapi import HTTPException
 from PIL import Image
-from api import DetectionRequest, decode_image, detect_waste
+from api import DetectionRequest, decode_image, detect_waste, safe_validation_error
 from decision import BIO, NONBIO, object_results, scene_estimate
 
 
@@ -23,6 +26,18 @@ class RuntimeTest(unittest.TestCase):
         for payload in ("####",self.image(w=1921),self.image(w=12),self.image(fmt="GIF")):
             with self.assertRaises(HTTPException) as cm:decode_image(payload)
             self.assertEqual(cm.exception.status_code,400)
+
+    def test_declared_media_type_must_match(self):
+        with self.assertRaises(HTTPException) as cm:
+            decode_image("data:image/jpeg;base64," + self.image(fmt="PNG"))
+        self.assertEqual(cm.exception.status_code, 400)
+        self.assertEqual(decode_image("data:image/png;base64," + self.image(fmt="PNG")).shape, (64,96,3))
+
+    def test_validation_never_echoes_input(self):
+        e = SimpleNamespace(errors=lambda: [{"loc": ("body", "image"), "type": "string_too_short", "input": "private-image"}])
+        r = asyncio.run(safe_validation_error(None, e))
+        self.assertEqual(r.status_code, 422)
+        self.assertEqual(json.loads(r.body), {"detail": [{"loc": ["body", "image"], "type": "string_too_short"}]})
 
     def test_scene_abstains_on_weak_or_unknown(self):
         self.assertIsNone(scene_estimate([.51,.39,.10],.63))

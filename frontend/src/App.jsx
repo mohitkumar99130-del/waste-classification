@@ -7,6 +7,7 @@ const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hos
 const productionHosts = ['waste-classification-two.vercel.app', 'waste-classification-akatsuki-853b.vercel.app'];
 const hostedAPI = productionHosts.includes(window.location.hostname) ? 'https://ecovision-detector.vercel.app' : '';
 const API = (import.meta.env.VITE_API_URL?.trim() || (isLocal || import.meta.env.DEV ? 'http://localhost:8000' : hostedAPI)).replace(/\/$/, '');
+const photoTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const BIO = 'Biodegradable';
 const NONBIO = 'Non-Biodegradable';
 const demoItems = [
@@ -76,7 +77,6 @@ export default function App() {
   const attempt = useRef(0);
   const imageInput = useRef(null);
   const fileRequest = useRef(null);
-  const photoUrlRef = useRef('');
   const [photoUrl, setPhotoUrl] = useState('');
   const [scanKind, setScanKind] = useState('single');
   const [mode, setMode] = useState('idle');
@@ -90,8 +90,6 @@ export default function App() {
   function reset() {
     attempt.current += 1;
     fileRequest.current?.abort();
-    if (photoUrlRef.current) URL.revokeObjectURL(photoUrlRef.current);
-    photoUrlRef.current = '';
     setPhotoUrl('');
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
@@ -118,6 +116,7 @@ export default function App() {
       }
       streamRef.current = stream;
       videoRef.current.srcObject = stream;
+      stream.getVideoTracks()[0]?.addEventListener('ended', () => { if (token !== attempt.current) return; reset(); setError('Camera disconnected. Reopen it or choose a photo.'); }, { once: true });
       setMode('live');
     } catch (err) {
       if (token !== attempt.current) return;
@@ -133,6 +132,7 @@ export default function App() {
     event.target.value = '';
     if (!file) return;
     reset();
+    if (file.type && !photoTypes.has(file.type)) { setError('Choose a still JPG, PNG, or WebP photo.'); return; }
     if (file.size > 12_000_000) {
       setError('Choose a photo smaller than 12 MB.');
       return;
@@ -142,6 +142,7 @@ export default function App() {
     fileRequest.current = request;
     setMode('uploading');
     let bitmap;
+    let photoPrepared = false;
     try {
       bitmap = await createImageBitmap(file);
       if (token !== attempt.current) return;
@@ -149,21 +150,23 @@ export default function App() {
       const canvas = document.createElement('canvas');
       canvas.width = Math.max(1, Math.round(bitmap.width * scale));
       canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      if (Math.min(canvas.width, canvas.height) < 16) { setError('Choose a photo with at least 16 pixels on its shorter side.'); setMode('idle'); return; }
       const context = canvas.getContext('2d');
       if (!context) throw new Error('Image processing unsupported');
       context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       const jpeg = canvas.toDataURL('image/jpeg', 0.8);
-      photoUrlRef.current = URL.createObjectURL(file);
-      setPhotoUrl(photoUrlRef.current);
+      // Display the exact orientation and crop submitted to the detector.
+      photoPrepared = true;
+      setPhotoUrl(jpeg);
       const response = await axios.post(`${API}/detect`, { image: jpeg, mode: scanKind }, { signal: request.signal, timeout: 50000 });
-      if (!response.data?.success || !Array.isArray(response.data.items)) throw new Error('Invalid response');
+      if (!response.data?.success || response.data.mode !== scanKind || !Array.isArray(response.data.items)) throw new Error('Invalid response');
       if (request.signal.aborted || token !== attempt.current) return;
       setFrame(response.data);
       setMode('photo');
     } catch {
       if (request.signal.aborted || token !== attempt.current) return;
-      if (!photoUrlRef.current) {
-        setError('Could not read this photo. Try a JPG or PNG.');
+      if (!photoPrepared) {
+        setError('Could not read this photo. Try a still JPG, PNG, or WebP.');
         setMode('idle');
       } else {
         setError('The photo could not be analyzed. Try a clearer photo or try again.');
@@ -178,7 +181,6 @@ export default function App() {
   useEffect(() => () => {
     attempt.current += 1;
     fileRequest.current?.abort();
-    if (photoUrlRef.current) URL.revokeObjectURL(photoUrlRef.current);
     streamRef.current?.getTracks().forEach((track) => track.stop());
   }, []);
 
@@ -188,15 +190,17 @@ export default function App() {
     const token = attempt.current;
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d');
-    let timer;
-    const next = () => {
-      if (!controller.signal.aborted && token === attempt.current) timer = setTimeout(scan, 1500);
+    let timer, failures = 0;
+    const next = (delay = 1500) => {
+      if (!controller.signal.aborted && token === attempt.current) timer = setTimeout(scan, delay);
     };
 
     async function scan() {
       if (token !== attempt.current) return;
       const video = videoRef.current;
-      if (!video?.videoWidth || video.readyState < 2 || !context) return next();
+      if (document.hidden) return next();
+      if (!video?.videoWidth || video.readyState < 2) return next(250);
+      if (!context) { streamRef.current?.getTracks().forEach(track => track.stop()); streamRef.current = null; video.srcObject = null; setFrame(null); setMode('idle'); setError('This browser could not process camera frames. Choose a photo instead.'); return; }
       const scale = Math.min(1, 960 / Math.max(video.videoWidth, video.videoHeight));
       const width = Math.max(1, Math.round(video.videoWidth * scale));
       const height = Math.max(1, Math.round(video.videoHeight * scale));
@@ -206,19 +210,21 @@ export default function App() {
         context.drawImage(video, 0, 0, width, height);
         const response = await axios.post(`${API}/detect`, { image: canvas.toDataURL('image/jpeg', 0.8), mode: scanKind },
           { signal: controller.signal, timeout: 50000 });
-        if (response.data?.success !== true || !Array.isArray(response.data.items)) throw new Error('Invalid response');
+        if (response.data?.success !== true || response.data.mode !== scanKind || !Array.isArray(response.data.items)) throw new Error('Invalid response');
         if (controller.signal.aborted || token !== attempt.current) return;
+        failures = 0;
         setFrame(response.data);
         setError('');
       } catch {
         if (controller.signal.aborted || token !== attempt.current) return;
+        failures += 1;
         setFrame(null);
         setError('Can’t reach the detector. Check that the detection API is running. Retrying automatically.');
       } finally {
-        next();
+        next(failures ? Math.min(12000, 1500 * 2 ** failures) : 1500);
       }
     }
-    next();
+    next(0);
     return () => {
       controller.abort();
       clearTimeout(timer);
@@ -232,6 +238,7 @@ export default function App() {
   const singleResult = !demo && results?.mode === 'single';
   const guidedResult = !demo && results?.mode === 'guided';
   const estimate = singleResult ? results.frame_estimate : null;
+  const noDetail = !demo && results?.quality === 'no_visual_detail';
   const status = demo || results?.mock ? 'Demo mode' : active ? (error ? 'Reconnecting' : 'Camera live') : mode === 'starting' ? 'Connecting' : mode === 'uploading' ? 'Analyzing photo' : photo ? 'Photo' : 'Standby';
 
   return (
@@ -292,7 +299,7 @@ export default function App() {
               {busy
                 ? <button type="button" className="button button-stop" onClick={reset}><Square size={16} />{active ? 'Stop scan' : 'Cancel'}</button>
                 : <button type="button" className="button button-primary" disabled={!API} onClick={startCamera}><Camera size={18} />Start scan</button>}
-              <input ref={imageInput} type="file" hidden aria-label="Waste photo" accept="image/*" onChange={scanPhoto} />
+              <input ref={imageInput} type="file" hidden aria-label="Waste photo" accept="image/jpeg,image/png,image/webp" onChange={scanPhoto} />
               <button type="button" className="button button-secondary" disabled={!API || busy} onClick={() => imageInput.current?.click()}>Choose photo</button>
               <button type="button" className="button button-secondary" onClick={() => { reset(); if (!demo) setMode('demo'); }}><FlaskConical size={17} />{demo ? 'Exit demo' : 'Try demo'}</button>
             </div>
@@ -306,7 +313,14 @@ export default function App() {
               </div>
             </div>
             {results?.mixed_waste && <div className="mixed" role="status"><AlertTriangle size={18} /><div><strong>Mixed waste detected</strong><p>Separate the two categories before disposal.</p></div></div>}
-            {singleResult ? (
+            {noDetail && <div className="estimate" role="status"><p className="estimate-label">No usable visual detail</p><p>Show a waste item in better light and make sure the camera is uncovered.</p></div>}
+            {!noDetail && !demo && results?.mode === 'objects' && !results.mixed_waste && (
+              <div className="estimate" role="status">
+                <p className="estimate-label">Mixed waste not confirmed</p>
+                <p>Items can be missed when they overlap. Separate two items and use Guided mode to check.</p>
+              </div>
+            )}
+            {noDetail ? null : singleResult ? (
               <div className="estimate" role="status">
                 <p className="estimate-label">Whole-frame estimate</p>
                 <h3>{estimate?.category || 'Uncertain'}</h3>
