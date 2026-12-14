@@ -1,0 +1,1234 @@
+[
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-29_15%3A03%3A05.253159.png",
+    "category": 0,
+    "box": [
+      81.94444444444446,
+      0.0,
+      571.1111111111111,
+      360.0
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-29_15%3A03%3A05.253159.png",
+    "category": 0,
+    "box": [
+      126.52777777777777,
+      291.6666666666667,
+      138.33333333333334,
+      298.75
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-29_15%3A03%3A05.253159.png",
+    "category": 0,
+    "box": [
+      514.4444444444445,
+      295.69444444444446,
+      557.0833333333333,
+      325.8333333333333
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-29_15%3A03%3A05.253159.png",
+    "category": 0,
+    "box": [
+      106.52777777777777,
+      300.1388888888889,
+      125.83333333333334,
+      309.4444444444444
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-29_15%3A03%3A05.253159.png",
+    "category": 0,
+    "box": [
+      140.69444444444446,
+      345.41666666666663,
+      144.30555555555554,
+      349.58333333333337
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-12_19%3A35%3A28.208736.png",
+    "category": 0,
+    "box": [
+      295.97222222222223,
+      127.91666666666667,
+      472.08333333333337,
+      244.02777777777777
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-12_19%3A35%3A28.208736.png",
+    "category": 0,
+    "box": [
+      147.22222222222223,
+      174.16666666666666,
+      194.86111111111114,
+      186.94444444444446
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "category": 0,
+    "box": [
+      284.1666666666667,
+      85.13888888888889,
+      291.3888888888889,
+      94.02777777777779
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "category": 0,
+    "box": [
+      177.91666666666663,
+      135.97222222222223,
+      446.52777777777777,
+      252.50000000000003
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "category": 0,
+    "box": [
+      137.91666666666666,
+      151.38888888888889,
+      146.94444444444446,
+      156.66666666666666
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "category": 0,
+    "box": [
+      268.3333333333333,
+      188.6111111111111,
+      272.3611111111111,
+      192.36111111111111
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "category": 0,
+    "box": [
+      274.44444444444446,
+      205.00000000000003,
+      281.3888888888889,
+      208.88888888888889
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "category": 0,
+    "box": [
+      200.0,
+      205.27777777777774,
+      203.05555555555557,
+      208.33333333333334
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "category": 0,
+    "box": [
+      264.1666666666667,
+      211.94444444444446,
+      267.9166666666667,
+      215.2777777777778
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "category": 0,
+    "box": [
+      286.52777777777777,
+      222.36111111111114,
+      290.97222222222223,
+      225.13888888888889
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "category": 0,
+    "box": [
+      275.69444444444446,
+      224.86111111111111,
+      282.9166666666667,
+      230.00000000000003
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-14_07%3A21%3A34.421833.png",
+    "category": 0,
+    "box": [
+      0.0,
+      94.44444444444443,
+      539.4444444444445,
+      303.88888888888886
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-14_07%3A21%3A34.421833.png",
+    "category": 0,
+    "box": [
+      450.83333333333326,
+      117.63888888888889,
+      451.94444444444446,
+      119.72222222222223
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-14_07%3A21%3A34.421833.png",
+    "category": 0,
+    "box": [
+      425.97222222222223,
+      135.69444444444443,
+      426.9444444444445,
+      137.36111111111111
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-14_07%3A21%3A34.421833.png",
+    "category": 0,
+    "box": [
+      485.27777777777777,
+      157.77777777777777,
+      488.33333333333337,
+      159.58333333333334
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-14_07%3A21%3A34.421833.png",
+    "category": 0,
+    "box": [
+      142.22222222222223,
+      164.44444444444446,
+      150.27777777777777,
+      169.44444444444443
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-14_07%3A21%3A34.421833.png",
+    "category": 0,
+    "box": [
+      455.6944444444445,
+      277.0833333333333,
+      465.97222222222223,
+      284.44444444444446
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-15_08%3A40%3A22.001380.png",
+    "category": 0,
+    "box": [
+      0.0,
+      38.19444444444444,
+      420.55555555555554,
+      358.47222222222223
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-15_08%3A40%3A22.001380.png",
+    "category": 0,
+    "box": [
+      367.63888888888886,
+      134.16666666666669,
+      403.05555555555554,
+      192.5
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-09_13%3A01%3A07.710463.png",
+    "category": 0,
+    "box": [
+      57.36111111111111,
+      0.0,
+      499.16666666666674,
+      360.0
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-09_13%3A01%3A07.710463.png",
+    "category": 0,
+    "box": [
+      408.61111111111114,
+      299.16666666666663,
+      415.69444444444446,
+      306.38888888888886
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-02_13%3A02%3A14.064864.png",
+    "category": 0,
+    "box": [
+      192.5,
+      57.361111111111114,
+      560.5555555555555,
+      360.0
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-01_10%3A47%3A41.976568.png",
+    "category": 0,
+    "box": [
+      0.0,
+      0.0,
+      640.0,
+      360.0
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-01_10%3A47%3A41.976568.png",
+    "category": 0,
+    "box": [
+      65.97222222222223,
+      116.66666666666667,
+      68.33333333333333,
+      117.91666666666666
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-01_10%3A47%3A41.976568.png",
+    "category": 0,
+    "box": [
+      634.0277777777778,
+      286.9444444444444,
+      638.1944444444445,
+      291.80555555555554
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 0,
+    "box": [
+      77.91666666666664,
+      0.0,
+      553.75,
+      360.0
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 0,
+    "box": [
+      191.38888888888889,
+      20.97222222222222,
+      194.86111111111111,
+      22.5
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 0,
+    "box": [
+      110.41666666666666,
+      297.6388888888889,
+      124.30555555555556,
+      304.1666666666667
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      379.30555555555554,
+      53.19444444444445,
+      424.16666666666674,
+      89.72222222222221
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      353.75,
+      59.72222222222223,
+      367.7777777777777,
+      77.63888888888889
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      432.77777777777777,
+      60.27777777777778,
+      440.1388888888889,
+      64.02777777777779
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      446.66666666666674,
+      68.05555555555556,
+      454.30555555555554,
+      72.91666666666666
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      413.47222222222223,
+      75.55555555555556,
+      435.5555555555555,
+      88.33333333333334
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      461.38888888888886,
+      77.77777777777777,
+      477.36111111111114,
+      94.8611111111111
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      472.91666666666663,
+      97.63888888888887,
+      475.83333333333337,
+      101.52777777777779
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      425.69444444444446,
+      100.97222222222221,
+      426.66666666666674,
+      101.52777777777779
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      448.33333333333337,
+      102.08333333333334,
+      470.83333333333337,
+      132.91666666666666
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      431.11111111111114,
+      118.75,
+      431.38888888888886,
+      121.24999999999999
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      124.02777777777779,
+      158.88888888888889,
+      159.72222222222223,
+      200.55555555555557
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      107.5,
+      194.3055555555556,
+      121.94444444444443,
+      209.02777777777777
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      115.83333333333334,
+      221.24999999999997,
+      168.47222222222223,
+      252.91666666666666
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "category": 1,
+    "box": [
+      126.38888888888889,
+      275.6944444444444,
+      169.72222222222223,
+      304.86111111111114
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 0,
+    "box": [
+      73.47222222222221,
+      39.8611111111111,
+      486.52777777777777,
+      323.6111111111111
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 0,
+    "box": [
+      447.5,
+      130.55555555555554,
+      448.75,
+      132.08333333333334
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 0,
+    "box": [
+      453.05555555555554,
+      140.69444444444443,
+      454.30555555555554,
+      142.5
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 0,
+    "box": [
+      458.75,
+      150.27777777777777,
+      459.86111111111114,
+      152.22222222222223
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 0,
+    "box": [
+      134.86111111111111,
+      216.3888888888889,
+      150.41666666666669,
+      230.41666666666666
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 0,
+    "box": [
+      124.86111111111111,
+      275.6944444444444,
+      127.77777777777779,
+      280.13888888888886
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 0,
+    "box": [
+      133.75,
+      292.6388888888889,
+      137.22222222222223,
+      300.1388888888889
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 0,
+    "box": [
+      120.27777777777779,
+      297.0833333333333,
+      122.22222222222221,
+      300.1388888888889
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 0,
+    "box": [
+      275.4166666666667,
+      311.6666666666667,
+      281.3888888888889,
+      315.13888888888886
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 1,
+    "box": [
+      311.3888888888889,
+      98.75000000000001,
+      467.91666666666674,
+      213.75
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 1,
+    "box": [
+      286.66666666666663,
+      127.22222222222223,
+      365.27777777777777,
+      164.02777777777777
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 1,
+    "box": [
+      113.75,
+      211.94444444444446,
+      234.72222222222223,
+      326.3888888888889
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 1,
+    "box": [
+      280.4166666666667,
+      237.7777777777778,
+      310.69444444444446,
+      255.83333333333334
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "category": 1,
+    "box": [
+      256.25,
+      284.44444444444446,
+      321.66666666666663,
+      325.0
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-16_23%3A07%3A04.285843.png",
+    "category": 0,
+    "box": [
+      0.0,
+      15.694444444444445,
+      312.3611111111111,
+      229.30555555555554
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-16_23%3A07%3A04.285843.png",
+    "category": 0,
+    "box": [
+      431.11111111111114,
+      47.77777777777777,
+      442.5,
+      61.25
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-16_23%3A07%3A04.285843.png",
+    "category": 0,
+    "box": [
+      294.30555555555554,
+      117.91666666666666,
+      323.19444444444446,
+      140.97222222222223
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-16_23%3A07%3A04.285843.png",
+    "category": 0,
+    "box": [
+      435.83333333333337,
+      119.44444444444446,
+      470.41666666666663,
+      210.13888888888889
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-16_23%3A07%3A04.285843.png",
+    "category": 0,
+    "box": [
+      435.0,
+      210.55555555555557,
+      491.11111111111114,
+      300.8333333333333
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-16_23%3A07%3A04.285843.png",
+    "category": 0,
+    "box": [
+      237.5,
+      211.1111111111111,
+      393.19444444444446,
+      313.61111111111114
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-16_23%3A07%3A04.285843.png",
+    "category": 1,
+    "box": [
+      0.0,
+      1.2500000000000155,
+      477.36111111111114,
+      360.0
+    ],
+    "stage": "operating match available"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-08_07%3A21%3A44.537481.png",
+    "category": 0,
+    "box": [
+      138.33333333333334,
+      134.30555555555557,
+      178.19444444444446,
+      197.08333333333334
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-08_07%3A21%3A44.537481.png",
+    "category": 0,
+    "box": [
+      191.9444444444445,
+      151.52777777777777,
+      504.02777777777777,
+      338.47222222222223
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-08_07%3A21%3A44.537481.png",
+    "category": 1,
+    "box": [
+      142.77777777777777,
+      0.0,
+      606.3888888888889,
+      242.63888888888889
+    ],
+    "stage": "operating match available"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-08_07%3A21%3A44.537481.png",
+    "category": 1,
+    "box": [
+      140.27777777777774,
+      192.2222222222222,
+      236.11111111111111,
+      292.22222222222223
+    ],
+    "stage": "operating match available"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-08_07%3A21%3A44.537481.png",
+    "category": 1,
+    "box": [
+      332.08333333333326,
+      289.5833333333333,
+      429.30555555555554,
+      331.9444444444444
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 0,
+    "box": [
+      74.72222222222226,
+      1.2499999999999956,
+      531.3888888888889,
+      348.05555555555554
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 0,
+    "box": [
+      464.30555555555554,
+      145.83333333333331,
+      465.0,
+      149.30555555555554
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 0,
+    "box": [
+      151.11111111111111,
+      240.69444444444446,
+      152.63888888888889,
+      242.08333333333334
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 0,
+    "box": [
+      136.38888888888889,
+      241.11111111111114,
+      140.13888888888889,
+      242.77777777777777
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 0,
+    "box": [
+      136.66666666666666,
+      279.02777777777777,
+      138.33333333333334,
+      282.63888888888886
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      328.61111111111114,
+      48.75,
+      483.88888888888886,
+      197.08333333333334
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      441.52777777777777,
+      134.72222222222223,
+      467.08333333333337,
+      161.94444444444446
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      370.97222222222223,
+      150.97222222222223,
+      371.66666666666663,
+      151.66666666666666
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      107.77777777777779,
+      159.7222222222222,
+      166.11111111111111,
+      214.7222222222222
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      450.6944444444445,
+      177.91666666666669,
+      459.02777777777777,
+      210.13888888888889
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      161.11111111111111,
+      209.72222222222223,
+      164.30555555555554,
+      215.69444444444449
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      183.61111111111111,
+      211.66666666666666,
+      196.52777777777774,
+      224.86111111111111
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      112.77777777777779,
+      212.22222222222226,
+      202.22222222222223,
+      275.97222222222223
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      333.05555555555554,
+      263.47222222222223,
+      333.88888888888886,
+      267.22222222222223
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      329.72222222222223,
+      267.5,
+      332.77777777777777,
+      283.3333333333333
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      103.61111111111111,
+      274.72222222222223,
+      175.27777777777777,
+      323.88888888888886
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      317.6388888888889,
+      275.8333333333333,
+      430.27777777777777,
+      342.0833333333333
+    ],
+    "stage": "operating match available"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      139.72222222222223,
+      291.66666666666663,
+      142.36111111111111,
+      295.83333333333337
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      190.83333333333331,
+      298.19444444444446,
+      191.38888888888889,
+      299.3055555555556
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      199.58333333333331,
+      301.66666666666663,
+      213.19444444444446,
+      310.8333333333333
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "category": 1,
+    "box": [
+      90.83333333333331,
+      305.27777777777777,
+      101.38888888888889,
+      307.77777777777777
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-17_20%3A23%3A49.640150.png",
+    "category": 1,
+    "box": [
+      108.75,
+      78.8888888888889,
+      446.52777777777777,
+      320.8333333333333
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      93.19444444444443,
+      0.0,
+      460.97222222222223,
+      155.97222222222223
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      261.25,
+      126.24999999999999,
+      281.25,
+      130.41666666666666
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      270.0,
+      140.83333333333334,
+      273.47222222222223,
+      141.52777777777777
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      223.05555555555557,
+      143.4722222222222,
+      428.88888888888886,
+      353.1944444444444
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      430.97222222222223,
+      281.6666666666667,
+      489.16666666666663,
+      305.8333333333333
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      474.86111111111114,
+      322.5,
+      488.88888888888886,
+      339.30555555555554
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      487.91666666666663,
+      334.72222222222223,
+      488.8888888888889,
+      336.80555555555554
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      432.3611111111111,
+      339.5833333333333,
+      442.77777777777777,
+      348.05555555555554
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      450.6944444444445,
+      341.1111111111111,
+      459.72222222222223,
+      349.86111111111114
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      489.16666666666663,
+      341.25,
+      494.16666666666663,
+      343.8888888888889
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 0,
+    "box": [
+      431.25,
+      342.77777777777777,
+      431.94444444444446,
+      343.8888888888889
+    ],
+    "stage": "no localized post-NMS proposal"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 1,
+    "box": [
+      45.0,
+      79.44444444444444,
+      565.6944444444445,
+      343.6111111111111
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 1,
+    "box": [
+      302.36111111111114,
+      197.08333333333334,
+      358.61111111111114,
+      238.8888888888889
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "category": 1,
+    "box": [
+      479.16666666666663,
+      281.25,
+      512.0833333333334,
+      304.44444444444446
+    ],
+    "stage": "correct proposal below threshold"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-03_13%3A09%3A12.277663.png",
+    "category": 0,
+    "box": [
+      275.55555555555554,
+      150.41666666666669,
+      495.55555555555554,
+      360.0
+    ],
+    "stage": "localized under another label"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-03_13%3A09%3A12.277663.png",
+    "category": 1,
+    "box": [
+      77.5,
+      49.44444444444444,
+      354.72222222222223,
+      256.25
+    ],
+    "stage": "operating match available"
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-03_13%3A09%3A12.277663.png",
+    "category": 1,
+    "box": [
+      295.4166666666667,
+      152.91666666666666,
+      396.38888888888886,
+      270.97222222222223
+    ],
+    "stage": "correct proposal below threshold"
+  }
+]

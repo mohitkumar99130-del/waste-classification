@@ -64,6 +64,7 @@ class Engine:
         h,w = frame.shape[:2]
         if no_visual_detail(frame):
             return {"items": [], "detected_bio": [], "detected_nonbio": [], "mixed_waste": False,
+                    "mixed_status": "mixed_not_confirmed",
                     "success": True, "model_version": VERSION, "mode": mode, "quality": "no_visual_detail",
                     "frame_estimate": None, "slot_estimates": {"left": None, "right": None} if mode == "guided" else None,
                     "image_size": [w,h]}
@@ -90,5 +91,6 @@ class Engine:
                 data = self.detector.predict(frame)
             frame_estimate = None
         h,w = frame.shape[:2]
-        return {**data, "success": True, "model_version": VERSION, "mode": mode,
+        return {**data, "mixed_status": "mixed_detected" if data["mixed_waste"] else "mixed_not_confirmed",
+                "success": True, "model_version": VERSION, "mode": mode,
                 "frame_estimate": frame_estimate, "slot_estimates": slots, "image_size": [w, h]}

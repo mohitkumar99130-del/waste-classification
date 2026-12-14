@@ -26,6 +26,7 @@ class Verification(unittest.TestCase):
                 v=detect_waste(DetectionRequest(image=self.png(Image.fromarray(im)),mode=mode))
                 self.assertTrue(v['success'])
                 self.assertFalse(v['mixed_waste'])
+                self.assertEqual(v['mixed_status'], 'mixed_not_confirmed')
                 self.assertEqual(v['quality'],'no_visual_detail')
                 self.assertEqual(v['items'],[])
                 self.assertIsNone(v['frame_estimate'])

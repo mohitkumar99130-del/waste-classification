@@ -1,0 +1,1035 @@
+[
+  {
+    "id": "dataset-resized/paper/paper217.jpg",
+    "sha256": "f506a02e1bb26a079746b18032423df38c4237689984d8b8330460346ef54402",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9061030149459839,
+      "source": "whole_frame"
+    },
+    "handler_ms": 45.71174499994868
+  },
+  {
+    "id": "dataset-resized/paper/paper309.jpg",
+    "sha256": "8734a035934d4629f3316490ca09f3db19fdcf760caa918ef2bbf83164c4655f",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.8796038031578064,
+      "source": "whole_frame"
+    },
+    "handler_ms": 14.775022000094395
+  },
+  {
+    "id": "dataset-resized/glass/glass456.jpg",
+    "sha256": "b2502ccd279124bdc745f5ce39d68e743aa0518bca9f8ebb43742bb133239c61",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.999879777431488,
+      "source": "whole_frame"
+    },
+    "handler_ms": 13.829961000055846
+  },
+  {
+    "id": "dataset-resized/plastic/plastic458.jpg",
+    "sha256": "8caaae824bf57eaec5677f5978b1b9b3e6b287898625d616d485fe12d35fcbdb",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9999468922615051,
+      "source": "whole_frame"
+    },
+    "handler_ms": 15.07021200006875
+  },
+  {
+    "id": "dataset-resized/paper/paper585.jpg",
+    "sha256": "0c36d95179ee431a5f4089cdf88bc74542cb393d8495bd7bfef1c48bf8c8e15d",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.988606870174408,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.029211000073701
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard276.jpg",
+    "sha256": "21afeebde5b10c60a2880f5ccf2d948434dca06faa15f44d67fde0bb98529a44",
+    "truth": "Biodegradable",
+    "prediction": null,
+    "handler_ms": 8.902396999928897
+  },
+  {
+    "id": "dataset-resized/plastic/plastic58.jpg",
+    "sha256": "1f3ca8c8d311fc6b56300b12c1a98a4c88037aaefe3a46a6eda934f305414b70",
+    "truth": "Non-Biodegradable",
+    "prediction": null,
+    "handler_ms": 9.507410000082928
+  },
+  {
+    "id": "dataset-resized/metal/metal131.jpg",
+    "sha256": "49b852d189825d48b34d01baae931001123422ca892845cad523adbd591521b6",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9916188716888428,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.773583999958646
+  },
+  {
+    "id": "dataset-resized/glass/glass171.jpg",
+    "sha256": "de78286e5129f1188eaed8071911554d50f988f3af36d8eed255879b166dbce1",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9997901320457458,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.443038000014894
+  },
+  {
+    "id": "dataset-resized/plastic/plastic283.jpg",
+    "sha256": "e2419220d228e95e11b628660173c3afcea32a5eb7b16e8e7eba2a9c3419d188",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9991031289100647,
+      "source": "whole_frame"
+    },
+    "handler_ms": 14.019077000057223
+  },
+  {
+    "id": "dataset-resized/metal/metal27.jpg",
+    "sha256": "d7d067f69f72e0147092a7bd70dd23688b38a2f5962d4d204800635808ce10df",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9999493956565857,
+      "source": "whole_frame"
+    },
+    "handler_ms": 20.126441999991584
+  },
+  {
+    "id": "dataset-resized/metal/metal138.jpg",
+    "sha256": "2cade48482800a63b8912df8fcdf0e2d99c62734cbedd9ce7cf649c92773642c",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9999902844429016,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.110964999990756
+  },
+  {
+    "id": "dataset-resized/glass/glass290.jpg",
+    "sha256": "060e5ef196d60d1c30a694836e5cbc1b5e6a0945bc3a096adeca903d36e8bfa1",
+    "truth": "Non-Biodegradable",
+    "prediction": null,
+    "handler_ms": 9.27970500003994
+  },
+  {
+    "id": "dataset-resized/paper/paper5.jpg",
+    "sha256": "f97ea2dde6a051ee461f3f5388af8f96482d5e38cf392e57d55956a9b3c029bb",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9950526356697083,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.441756999990503
+  },
+  {
+    "id": "dataset-resized/plastic/plastic52.jpg",
+    "sha256": "f3f00a6bc4fc22f6ae60559a8bf178b1684c545a4c78f2b5a3d1448ff6deb411",
+    "truth": "Non-Biodegradable",
+    "prediction": null,
+    "handler_ms": 10.754490000067563
+  },
+  {
+    "id": "dataset-resized/glass/glass488.jpg",
+    "sha256": "1286c5abd5fad99d393e2e0fc338358b1c58c0f5cdf6be3ddfb9d3457108aa36",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9999828338623047,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.677477000082035
+  },
+  {
+    "id": "dataset-resized/plastic/plastic256.jpg",
+    "sha256": "14acbd6629bf62ca28b33e155177e1fe1273281b04c41689ec820897c18c4437",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.7779001593589783,
+      "source": "whole_frame"
+    },
+    "handler_ms": 11.614114000053632
+  },
+  {
+    "id": "dataset-resized/plastic/plastic323.jpg",
+    "sha256": "bedf9f59f8dd00ffd37417fe0afe3781dc3c12a2e2ae28c4113861e7dc142910",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.8655938506126404,
+      "source": "whole_frame"
+    },
+    "handler_ms": 14.27589699994769
+  },
+  {
+    "id": "dataset-resized/metal/metal59.jpg",
+    "sha256": "5cd7a55e41bcf42a9493b4cb98d08a01e36a5d1c749e286aaeebcf7fbf8e8585",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.8384111523628235,
+      "source": "whole_frame"
+    },
+    "handler_ms": 16.895793999992748
+  },
+  {
+    "id": "dataset-resized/paper/paper13.jpg",
+    "sha256": "4d1cc5ef364205836da5a22970aeca997c26c0c89e8c513bce97559dc6c4133c",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.8276698589324951,
+      "source": "whole_frame"
+    },
+    "handler_ms": 11.350685000024896
+  },
+  {
+    "id": "dataset-resized/paper/paper196.jpg",
+    "sha256": "20afbbe388ca340bf2b6dfd506d808a1cf4ab88e8b232cf5b037dfe4d12c6d64",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9998067021369934,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.209834999955092
+  },
+  {
+    "id": "dataset-resized/metal/metal117.jpg",
+    "sha256": "23e8d281d575018684ef5e8fa4c5ce759fd0c336c83ec7757a03956c80819d4f",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.7906867861747742,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.694409000052474
+  },
+  {
+    "id": "dataset-resized/plastic/plastic98.jpg",
+    "sha256": "f636b4a6b4b26dfd4df9d034454ce3778aefd7fd25383be63298b503f972e3a2",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.999963641166687,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.72869600006743
+  },
+  {
+    "id": "dataset-resized/glass/glass237.jpg",
+    "sha256": "560a4f09e813132fc1697f650312a6263c01d8ac4c9e4fe30115634cbd25d1de",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9993425011634827,
+      "source": "whole_frame"
+    },
+    "handler_ms": 14.618340000083663
+  },
+  {
+    "id": "dataset-resized/plastic/plastic125.jpg",
+    "sha256": "180cf09d95cbb4f350ed9658cebb6ef85689376e03a9d7b503757f4ad330df5e",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.996425449848175,
+      "source": "whole_frame"
+    },
+    "handler_ms": 27.196189000051163
+  },
+  {
+    "id": "dataset-resized/glass/glass146.jpg",
+    "sha256": "0369ae8a24c9b84738bb4a712c8d2d7c60cc375fabd2514a0c795b2579eb4064",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9984684586524963,
+      "source": "whole_frame"
+    },
+    "handler_ms": 23.074277999967308
+  },
+  {
+    "id": "dataset-resized/metal/metal305.jpg",
+    "sha256": "0a815eed01f8dfccdb854fed9649f2dc3185041f25779033ae0772c9cf789954",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9994657635688782,
+      "source": "whole_frame"
+    },
+    "handler_ms": 21.516146999942976
+  },
+  {
+    "id": "dataset-resized/glass/glass212.jpg",
+    "sha256": "f3c1bc4af876c0d364f998d0ce8f22627ab569a36b1b0b72cb6f08f22bbd4d9f",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9996501803398132,
+      "source": "whole_frame"
+    },
+    "handler_ms": 17.99405199994908
+  },
+  {
+    "id": "dataset-resized/paper/paper218.jpg",
+    "sha256": "1d3e5106df20583b498f0a850c42ed3be547dfc355868f423b975023adad1beb",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9963200092315674,
+      "source": "whole_frame"
+    },
+    "handler_ms": 13.920063999989907
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard170.jpg",
+    "sha256": "3875f12c12dc1b366048e417de10494112dbbffc2f4a41a0aaabbf49623c7431",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9983581304550171,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.222912000041106
+  },
+  {
+    "id": "dataset-resized/metal/metal119.jpg",
+    "sha256": "cc70911bbb0c8e2c91a7f34e6fbc9a069b4dc3cfd69045b512ebab5abad2931b",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.7116091847419739,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.441582000022208
+  },
+  {
+    "id": "dataset-resized/plastic/plastic372.jpg",
+    "sha256": "0e80c7098e6fac152e294da97c83b0482b8fdb9b3cefd66d00debd9695211bed",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9995442032814026,
+      "source": "whole_frame"
+    },
+    "handler_ms": 8.987337000007756
+  },
+  {
+    "id": "dataset-resized/paper/paper38.jpg",
+    "sha256": "a498661f7a5173da72e8486faa63f51d66ff1f98e556cacd7e934d75c55c00a1",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9998059868812561,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.237587999995412
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard76.jpg",
+    "sha256": "497f7275b533b2c67894a7408055d530ece3730fc2921a34dda89ccb2785c429",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.6301895976066589,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.9574140000841
+  },
+  {
+    "id": "dataset-resized/paper/paper335.jpg",
+    "sha256": "f9ac6ed50fb9cb1b3499c8bf58fc4a1e99dfdecf0427fc0a220ad579c4e4a9a3",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9897546172142029,
+      "source": "whole_frame"
+    },
+    "handler_ms": 22.231297000075756
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard298.jpg",
+    "sha256": "38f9aa27e0ca80a40f5bd948c761b31fa4841866c03cebac8eff2d1166fa723e",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9370757937431335,
+      "source": "whole_frame"
+    },
+    "handler_ms": 13.716680000015913
+  },
+  {
+    "id": "dataset-resized/metal/metal266.jpg",
+    "sha256": "95d5d53155af4947e7f51c7bf56b9a7d92bec117d4de398aee5d95ac354ce675",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9940640926361084,
+      "source": "whole_frame"
+    },
+    "handler_ms": 11.378049000086321
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard80.jpg",
+    "sha256": "168b9aae6f1694e6bd709dc727300353aa413f93436ba41f9b241463c73f922c",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.7728804349899292,
+      "source": "whole_frame"
+    },
+    "handler_ms": 16.964042000040536
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard250.jpg",
+    "sha256": "3f416ed38a9dbfd78c13977bd0d9546c654cb2bbff22a43ef11aa54ef1096111",
+    "truth": "Biodegradable",
+    "prediction": null,
+    "handler_ms": 15.206583000008322
+  },
+  {
+    "id": "dataset-resized/plastic/plastic164.jpg",
+    "sha256": "5a4f7c5820ca496a15da25472416b86802307198fac29b88678485f9d6214a04",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.6972472071647644,
+      "source": "whole_frame"
+    },
+    "handler_ms": 11.732717999962006
+  },
+  {
+    "id": "dataset-resized/glass/glass159.jpg",
+    "sha256": "b80cbe3bbfa8b4505655a307e9619a6c488463d0b48807fd0eb9e0d76e3c0c53",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9963564276695251,
+      "source": "whole_frame"
+    },
+    "handler_ms": 19.80778500001179
+  },
+  {
+    "id": "dataset-resized/glass/glass327.jpg",
+    "sha256": "81280e30297cee0c4da83a8868bbd344b950389d1fb5e0a230bc823c4c260a73",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9902647137641907,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.518648000082067
+  },
+  {
+    "id": "dataset-resized/glass/glass324.jpg",
+    "sha256": "0d0cb87a931597c1ed9f7ac61d3ae2c917cb8e6958f70b5e821329de05ea7384",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.8175657391548157,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.296587999983785
+  },
+  {
+    "id": "dataset-resized/paper/paper246.jpg",
+    "sha256": "e0af12cd1430352c9cab7af89e6a20ad4753211d10f0ef6531076ddf0eaea142",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9978720545768738,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.936686000060035
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard101.jpg",
+    "sha256": "23972e1085a4b6e53c462f9def6e8b5a90fb7a8f24d8f159b49a329cf0a3ed53",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9999364018440247,
+      "source": "whole_frame"
+    },
+    "handler_ms": 8.619435000014164
+  },
+  {
+    "id": "dataset-resized/paper/paper458.jpg",
+    "sha256": "d01adbb2506febc068f39ea39eefd0226e20767ce49dd2c76aa6a0aec939679b",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9989414811134338,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.802760999946258
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard117.jpg",
+    "sha256": "d887887dc1a88a3e1878d639b017e27afd4d34f770cfbfe23fc9f9a817cb6ccc",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9942260384559631,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.668097000030684
+  },
+  {
+    "id": "dataset-resized/glass/glass484.jpg",
+    "sha256": "ead9430f79da3b802aec171947fd79fc4a5f11f9b5fbc587d47a68c2b84d61ed",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.8813114762306213,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.556360999999015
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard360.jpg",
+    "sha256": "1d53d609fb59db11a6c7fdb74e13e990591d7a8ea60e215898c00772d3235e2a",
+    "truth": "Biodegradable",
+    "prediction": null,
+    "handler_ms": 19.937899000069592
+  },
+  {
+    "id": "dataset-resized/paper/paper70.jpg",
+    "sha256": "b1f459c336f78dee9ca08611a6d45535ca65896dfa6ad57e497a0f4d6083c7d4",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.7909858226776123,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.737009999980728
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard241.jpg",
+    "sha256": "57f7796c57c3ab2f92ddb125032908142ee07d7d2f240191bddf160f43887080",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9996439218521118,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.6628700000565
+  },
+  {
+    "id": "dataset-resized/glass/glass96.jpg",
+    "sha256": "7f0bfee207dc5aa573408f4f179a533aabf91a6aae64253baa0993a25c12587c",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9858073592185974,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.624116000054528
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard65.jpg",
+    "sha256": "80d18dd9e3e68aeee770f2cea7e3c9003fabb177870fa89e4d7c8e16ccfd4edb",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9064300060272217,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.230771000010463
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard358.jpg",
+    "sha256": "177f7314caa0df1907cc3d7ca99dbb6cf8b8da52f4004c72c4669ab784bd93ea",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.8891450762748718,
+      "source": "whole_frame"
+    },
+    "handler_ms": 8.534083999961695
+  },
+  {
+    "id": "dataset-resized/glass/glass111.jpg",
+    "sha256": "cc0c88a23c7cd634ab5a02769e009c473c12fb9a4debbe2042b1aa0a20e44af1",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9968183636665344,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.536595999975361
+  },
+  {
+    "id": "dataset-resized/paper/paper422.jpg",
+    "sha256": "9a0bfeda972251046c27ad86e7ed41e1f916c97f3ded601f453fa7da460f5e92",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9686985611915588,
+      "source": "whole_frame"
+    },
+    "handler_ms": 13.238993000072696
+  },
+  {
+    "id": "dataset-resized/paper/paper451.jpg",
+    "sha256": "66c93699d29cee164e1d3f3dea4e960063ddd0c20feb05bbfd2d32faa2c1ffc3",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9990670680999756,
+      "source": "whole_frame"
+    },
+    "handler_ms": 39.32615999997324
+  },
+  {
+    "id": "dataset-resized/plastic/plastic269.jpg",
+    "sha256": "39a31d4502070a0937f61e513e1f817b73c70e285e0b3169086a47b2f2d98511",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.7125988006591797,
+      "source": "whole_frame"
+    },
+    "handler_ms": 19.03037400006724
+  },
+  {
+    "id": "dataset-resized/glass/glass417.jpg",
+    "sha256": "1dd85c60108731f58f2a165e21b0af8c689a8b5281afcfe05eee5e34a6509b4c",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9484795928001404,
+      "source": "whole_frame"
+    },
+    "handler_ms": 11.325514999953157
+  },
+  {
+    "id": "dataset-resized/paper/paper436.jpg",
+    "sha256": "c849c7e8b2317ba7a40a247dd5692b0054ccf967b68ef772b3d1a6114dfd1187",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9996150732040405,
+      "source": "whole_frame"
+    },
+    "handler_ms": 18.871136000029765
+  },
+  {
+    "id": "dataset-resized/glass/glass482.jpg",
+    "sha256": "915674d3e6a2450b5faa8105480b93aabb2b560354db7c69b0b2c34f96bd9af1",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.8581381440162659,
+      "source": "whole_frame"
+    },
+    "handler_ms": 14.68754200004696
+  },
+  {
+    "id": "dataset-resized/glass/glass303.jpg",
+    "sha256": "23a35c142f09fcaa70f99ca345a56b11db52edc8ed1e7bd6d318d8990358e29e",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9513043761253357,
+      "source": "whole_frame"
+    },
+    "handler_ms": 11.204176999967785
+  },
+  {
+    "id": "dataset-resized/metal/metal401.jpg",
+    "sha256": "69ccb63a7b6817ca7645850552af38a3a97a00122f1afedbe5c3d9929d5349b6",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9999866485595703,
+      "source": "whole_frame"
+    },
+    "handler_ms": 11.88173499997447
+  },
+  {
+    "id": "dataset-resized/paper/paper135.jpg",
+    "sha256": "6a79a1fbb282f69810217a67d3710256b9044e41bdabd91f32e67f99837f73df",
+    "truth": "Biodegradable",
+    "prediction": null,
+    "handler_ms": 9.760861999893677
+  },
+  {
+    "id": "dataset-resized/metal/metal358.jpg",
+    "sha256": "3570cc979fe416d6aae8f3df6ea11e3d312a0a9ec546ec8453ea6e04ac1ddbe4",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.987534761428833,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.102453000011337
+  },
+  {
+    "id": "dataset-resized/plastic/plastic24.jpg",
+    "sha256": "1f94eaf8c6d9a1d11b8d01fefb7ee04a60b70a7f72a227ef07fdc81ae19f8ee7",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9265061616897583,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.146099000005961
+  },
+  {
+    "id": "dataset-resized/metal/metal169.jpg",
+    "sha256": "7a3889d1e2fa738294214d13a663d494e5db98347137ea8f8c85599514c3f64e",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9982276558876038,
+      "source": "whole_frame"
+    },
+    "handler_ms": 14.617223000072954
+  },
+  {
+    "id": "dataset-resized/plastic/plastic108.jpg",
+    "sha256": "f555b2f0a0d17fed48222083ddb4714c5de145c754cbcd75151f250da4cac5c6",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.996645987033844,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.522847000013826
+  },
+  {
+    "id": "dataset-resized/trash/trash68.jpg",
+    "sha256": "969589aa0af868fa13a7f635796d66d1be49b6039ae19d49af54babad9e628f7",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.8356262445449829,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.879466000029424
+  },
+  {
+    "id": "dataset-resized/metal/metal357.jpg",
+    "sha256": "97b5861a2474c19090ae35a60fc93d5e51cdf2752459aaf7dce4dc0068cc28b8",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9997692108154297,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.046067000075709
+  },
+  {
+    "id": "dataset-resized/metal/metal317.jpg",
+    "sha256": "8e3457dfba6f6d3cd8dea124f8798fac215d144f74c6cdc7a7a437f4f93990fd",
+    "truth": "Non-Biodegradable",
+    "prediction": null,
+    "handler_ms": 9.412700999973822
+  },
+  {
+    "id": "dataset-resized/plastic/plastic49.jpg",
+    "sha256": "4e5cee7dc6c7abf2360ab8e5fd01fd5a9968a9e63dba01a1680b19273b408f0b",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9983696937561035,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.895613999991838
+  },
+  {
+    "id": "dataset-resized/trash/trash54.jpg",
+    "sha256": "498a1be8d27b3556595ccc80a58bb3f7825b5ad942a437fd53e5ed220750ade7",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9489002227783203,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.488115999985894
+  },
+  {
+    "id": "dataset-resized/metal/metal303.jpg",
+    "sha256": "e03e901a667c7c306dc8b1089a67d713a51cc777240fd80e36d1f55d1464204c",
+    "truth": "Non-Biodegradable",
+    "prediction": null,
+    "handler_ms": 13.205591000087225
+  },
+  {
+    "id": "dataset-resized/metal/metal50.jpg",
+    "sha256": "26b3564ac93be917db70042dcceed6f107bea54192e4587c1c9a204364ea19cb",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9771493673324585,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.700455000071997
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard352.jpg",
+    "sha256": "c354586217e1983020ff9302f2a4faa1c87aa784bbe988fd0ff6724b6b3a4432",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9952948093414307,
+      "source": "whole_frame"
+    },
+    "handler_ms": 11.081318000037754
+  },
+  {
+    "id": "dataset-resized/plastic/plastic9.jpg",
+    "sha256": "1d5e9f03173319229a1f02236701476e751074a22168728ce6411c88b3a97719",
+    "truth": "Non-Biodegradable",
+    "prediction": null,
+    "handler_ms": 8.991497000010895
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard37.jpg",
+    "sha256": "04b5db983cb84bc6f48881381f1d1c83305142a27249c41a35856c5901801bdb",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.6524302363395691,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.576792999951067
+  },
+  {
+    "id": "dataset-resized/plastic/plastic271.jpg",
+    "sha256": "a40e102a2b01cc9e892f9abde9adf07a7e0fa3c05cf5c4671bb23f804efb0639",
+    "truth": "Non-Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9273658990859985,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.384824999960074
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard96.jpg",
+    "sha256": "0aad1cdafb53c55cf38bfffcc63b6e674fafaef75aa631710d3af5d6a865e5ba",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9994936585426331,
+      "source": "whole_frame"
+    },
+    "handler_ms": 11.866186000020207
+  },
+  {
+    "id": "dataset-resized/trash/trash98.jpg",
+    "sha256": "bdea9d6134d784c8a3c01073bbaa7a44b0dfe0f2a7ce1c0421aa86c2149d2ff3",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9985389709472656,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.48934999996709
+  },
+  {
+    "id": "dataset-resized/cardboard/cardboard86.jpg",
+    "sha256": "828f2585e5c3bbd18378abc9a8961cb463bc8bec669bcb48017990852aedd4a6",
+    "truth": "Biodegradable",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.8017234802246094,
+      "source": "whole_frame"
+    },
+    "handler_ms": 18.176151000034224
+  },
+  {
+    "id": "dataset-resized/metal/metal294.jpg",
+    "sha256": "3cdf0dbb0dd2eb7141e04d2dfd787410325ecf5d81d9f98e0923dd9aff766dfc",
+    "truth": "Non-Biodegradable",
+    "prediction": null,
+    "handler_ms": 14.242200999888155
+  },
+  {
+    "id": "dataset-resized/trash/trash10.jpg",
+    "sha256": "798901c5d458ffa7dc8db13fce6fb4df72f6f7a574337c66463c03f189df2291",
+    "truth": "ambiguous",
+    "prediction": null,
+    "handler_ms": 10.35413299996435
+  },
+  {
+    "id": "dataset-resized/trash/trash29.jpg",
+    "sha256": "2e3323227ac8fa0537b31b6eef1fc761bd77c462510fd082e72c96a5862bae76",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.7114221453666687,
+      "source": "whole_frame"
+    },
+    "handler_ms": 9.52739299998484
+  },
+  {
+    "id": "dataset-resized/trash/trash19.jpg",
+    "sha256": "0670aaf6d46b1dc3792c5afab663264f1afd6e96c16385c25b95474474a41b37",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9336593151092529,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.745953000082409
+  },
+  {
+    "id": "dataset-resized/trash/trash93.jpg",
+    "sha256": "8a84b7f68d9326890d86f2053b02f42900ec6130eb5a0acfe4899b73d3f27eea",
+    "truth": "ambiguous",
+    "prediction": null,
+    "handler_ms": 9.819096999990506
+  },
+  {
+    "id": "dataset-resized/trash/trash77.jpg",
+    "sha256": "29a1c5d8c493fd8c99a2ad835807f56007c6cb54d1d8250d9081173baef5bbb5",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9999671578407288,
+      "source": "whole_frame"
+    },
+    "handler_ms": 10.446137999906568
+  },
+  {
+    "id": "dataset-resized/trash/trash49.jpg",
+    "sha256": "3d339aaa7c0f74ddb8ca6d11d24216c596c2671e1c62f6a012255216d7599bfd",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.8796428442001343,
+      "source": "whole_frame"
+    },
+    "handler_ms": 15.942009000013968
+  },
+  {
+    "id": "dataset-resized/trash/trash11.jpg",
+    "sha256": "522d98c8936bc7be365feb4af5c95a01d808ec89da9e674bd9efd3cf52c3dc05",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9228448867797852,
+      "source": "whole_frame"
+    },
+    "handler_ms": 16.623155999923256
+  },
+  {
+    "id": "dataset-resized/trash/trash124.jpg",
+    "sha256": "d71850c44e1da6e9d4de9153170bd2088979a5ad6f4f0095c0cedc07213380d9",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.992106556892395,
+      "source": "whole_frame"
+    },
+    "handler_ms": 17.075670000053833
+  },
+  {
+    "id": "dataset-resized/trash/trash91.jpg",
+    "sha256": "6890f1330467b30c07f9fa26c0d5d66b08690181f9c7bad88cb04cef9e7e994f",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9997537732124329,
+      "source": "whole_frame"
+    },
+    "handler_ms": 13.305496000043604
+  },
+  {
+    "id": "dataset-resized/trash/trash79.jpg",
+    "sha256": "eed07a00dbdd55a8ba3024e8b77b70363c12007fcb56ab81a7d048234d7ac959",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9826607704162598,
+      "source": "whole_frame"
+    },
+    "handler_ms": 17.8018599999632
+  },
+  {
+    "id": "dataset-resized/trash/trash44.jpg",
+    "sha256": "0100b37a822bcf83f9ba8190c59788ae358dc11bbf514a0cd2512fe29d60fe36",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9060184359550476,
+      "source": "whole_frame"
+    },
+    "handler_ms": 27.25231400006578
+  },
+  {
+    "id": "dataset-resized/trash/trash126.jpg",
+    "sha256": "4c60fe8a4a5db9c84ff5e372d84fab00f7ed4f65da09fb6d71a7c04f49c7ff92",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9920903444290161,
+      "source": "whole_frame"
+    },
+    "handler_ms": 13.847628000007717
+  },
+  {
+    "id": "dataset-resized/trash/trash95.jpg",
+    "sha256": "b4fe8505601838ce8017903dac49fd297c1fab2cb05d67d7be3a4234a622f782",
+    "truth": "ambiguous",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.9928186535835266,
+      "source": "whole_frame"
+    },
+    "handler_ms": 12.795991000075446
+  },
+  {
+    "id": "grace_hopper.jpg",
+    "sha256": "3b27d043f6aae5a7d6d39a10e39c95831f83d30824c41186f33c4ad4aef7f0a6",
+    "truth": "non-waste",
+    "prediction": null,
+    "handler_ms": 17.276106000053915
+  },
+  {
+    "id": "Minduka_Present_Blue_Pack.png",
+    "sha256": "a9ca82d012db09f4cff17935e8598c6fac95127af2e2d69b3d2e42eeb08017d2",
+    "truth": "non-waste",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.6972993612289429,
+      "source": "whole_frame"
+    },
+    "handler_ms": 42.684124000061274
+  },
+  {
+    "id": "logo2.png",
+    "sha256": "3fa717a0c6309f6999edb646b27f59c9abb5926e484036d3ec6a7a7bf6a10509",
+    "truth": "non-waste",
+    "prediction": {
+      "category": "Biodegradable",
+      "confidence": 0.8762410283088684,
+      "source": "whole_frame"
+    },
+    "handler_ms": 13.439574000017274
+  }
+]

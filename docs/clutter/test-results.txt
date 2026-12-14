@@ -1,0 +1,21 @@
+test_detector_letterbox_inverse_on_portrait_and_landscape (test_clutter_geometry.GeometryTest.test_detector_letterbox_inverse_on_portrait_and_landscape) ... ok
+test_blank_in_all_modes_without_inference (test_professional.Verification.test_blank_in_all_modes_without_inference) ... ok
+test_colored_edge_not_blank (test_professional.Verification.test_colored_edge_not_blank) ... ok
+test_health_is_unavailable_if_asset_dir_is_missing (test_professional.Verification.test_health_is_unavailable_if_asset_dir_is_missing) ... ok
+test_http_body_limit_counts_chunks_and_preserves_cors (test_professional.Verification.test_http_body_limit_counts_chunks_and_preserves_cors) ... ok
+test_partial_guided_crop_only_infers_one_side (test_professional.Verification.test_partial_guided_crop_only_infers_one_side) ... ok
+test_rgba_hidden_pixels_have_no_visual_detail (test_professional.Verification.test_rgba_hidden_pixels_have_no_visual_detail) ... ok
+test_api_routes_modes_and_never_reports_image_on_error (test_runtime.RuntimeTest.test_api_routes_modes_and_never_reports_image_on_error) ... ok
+test_declared_media_type_must_match (test_runtime.RuntimeTest.test_declared_media_type_must_match) ... ok
+test_invalid_or_oversize (test_runtime.RuntimeTest.test_invalid_or_oversize) ... ok
+test_jpeg_and_png (test_runtime.RuntimeTest.test_jpeg_and_png) ... ok
+test_minimum_size_finite_class_and_threshold (test_runtime.RuntimeTest.test_minimum_size_finite_class_and_threshold) ... ok
+test_mixed_requires_two_distinct_locations (test_runtime.RuntimeTest.test_mixed_requires_two_distinct_locations) ... ok
+test_oriented_webp_has_display_coordinates_and_bgr_pixels (test_runtime.RuntimeTest.test_oriented_webp_has_display_coordinates_and_bgr_pixels) ... ok
+test_scene_abstains_on_weak_or_unknown (test_runtime.RuntimeTest.test_scene_abstains_on_weak_or_unknown) ... ok
+test_validation_never_echoes_input (test_runtime.RuntimeTest.test_validation_never_echoes_input) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.080s
+
+OK

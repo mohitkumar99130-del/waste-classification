@@ -123,6 +123,9 @@ def decode_image(data: str):
                 rgba = ImageOps.exif_transpose(meta).convert("RGBA")
                 flat = Image.alpha_composite(Image.new("RGBA", rgba.size, (0,0,0,255)), rgba)
                 return cv2.cvtColor(np.asarray(flat.convert("RGB")), cv2.COLOR_RGB2BGR)
+            if meta.format == "WEBP" and meta.getexif().get(274, 1) != 1:
+                oriented = ImageOps.exif_transpose(meta).convert("RGB")
+                return cv2.cvtColor(np.asarray(oriented), cv2.COLOR_RGB2BGR)
         image = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
     except (Base64Error, UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError, cv2.error) as error:
         raise HTTPException(400, "Invalid image data") from error

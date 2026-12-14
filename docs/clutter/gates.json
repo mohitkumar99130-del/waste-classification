@@ -1,0 +1,10 @@
+{
+  "status": "preview only; freeze before any new field test",
+  "unit": "independent household, paired images; resample households for paired confidence intervals",
+  "eligibility": "At least 10 unseen households, 100 mixed and 100 confirmed negative scenes. Exclude all development households and perceptual near duplicates. Two reviewers resolve labels before scoring. Freeze model, preprocessing, thresholds and image IDs before opening.",
+  "mixed": "Lower 95% paired confidence bound for recall improvement above zero; candidate recall at least 0.60; upper 95% false-alert bound at most 0.10",
+  "objects": "Both known classes retain AP50 and AP50:95; report per-class operating precision, recall and F1 plus Unknown separately",
+  "single": "No fewer strict correct than baseline on identical images, no lower coverage, no increase in non-waste false accepts",
+  "speed": "Same host, thread count and ordered images, both cold and warm handler p50 and p95 at most 1.05 times baseline in every mode",
+  "decision": "Missing evidence or any failed gate blocks promotion; retire opened test before further tuning"
+}

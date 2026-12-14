@@ -1,0 +1,59 @@
+[
+  {
+    "control": "flat",
+    "estimate": null,
+    "first_ms": 6.8016029999853345,
+    "warm_p50_p95_ms": [
+      0.2839670000298611,
+      0.5582740000136255
+    ]
+  },
+  {
+    "control": "gradient",
+    "estimate": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9495663642883301,
+      "source": "whole_frame"
+    },
+    "first_ms": 42.71199200002229,
+    "warm_p50_p95_ms": [
+      7.819273999984944,
+      12.805125499994574
+    ]
+  },
+  {
+    "control": "checker",
+    "estimate": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.6381403207778931,
+      "source": "whole_frame"
+    },
+    "first_ms": 11.348680000025979,
+    "warm_p50_p95_ms": [
+      7.537714000022788,
+      9.090673999963883
+    ]
+  },
+  {
+    "control": "stripes",
+    "estimate": null,
+    "first_ms": 10.78489100001434,
+    "warm_p50_p95_ms": [
+      8.553428999960033,
+      10.535105999991856
+    ]
+  },
+  {
+    "control": "noise",
+    "estimate": {
+      "category": "Non-Biodegradable",
+      "confidence": 0.9358547329902649,
+      "source": "whole_frame"
+    },
+    "first_ms": 12.28599099999883,
+    "warm_p50_p95_ms": [
+      8.815349000030892,
+      13.044533999988062
+    ]
+  }
+]
