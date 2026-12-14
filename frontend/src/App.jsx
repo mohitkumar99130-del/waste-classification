@@ -137,14 +137,15 @@ export default function App() {
       if (token !== attempt.current) return;
       const video = videoRef.current;
       if (!video?.videoWidth || video.readyState < 2 || !context) return next();
-      const width = video.videoWidth;
-      const height = video.videoHeight;
+      const scale = Math.min(1, 960 / Math.max(video.videoWidth, video.videoHeight));
+      const width = Math.max(1, Math.round(video.videoWidth * scale));
+      const height = Math.max(1, Math.round(video.videoHeight * scale));
       canvas.width = width;
       canvas.height = height;
       try {
         context.drawImage(video, 0, 0, width, height);
         const response = await axios.post(`${API}/detect`, { image: canvas.toDataURL('image/jpeg', 0.8) },
-          { signal: controller.signal, timeout: 15000 });
+          { signal: controller.signal, timeout: 50000 });
         if (response.data?.success !== true || !Array.isArray(response.data.items)) throw new Error('Invalid response');
         if (controller.signal.aborted || token !== attempt.current) return;
         setFrame(response.data);

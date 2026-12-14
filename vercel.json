@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "functions": {
+    "api.py": {
+      "maxDuration": 90,
+      "includeFiles": "{waste_model.h5,yolov8n.pt,class_indices.json}",
+      "excludeFiles": "{frontend/**,project/**,runs/**,alarm.mp3}"
+    }
+  }
+}

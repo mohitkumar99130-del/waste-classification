@@ -53,13 +53,8 @@ pip install fastapi uvicorn pydantic tensorflow ultralytics opencv-python numpy 
 
 > **macOS/Linux activation:** `source venv/bin/activate`
 
-#### 2. Verify model paths in `api.py`
-`api.py` currently points to:
-```python
-MODEL_PATH = r"D:\hackathon project\waste project\waste_model.h5"
-CLASS_JSON = r"D:\hackathon project\waste project\class_indices.json"
-```
-If you cloned this repo into a different folder or OS, update `MODEL_PATH` and `CLASS_JSON` in `api.py` to `"waste_model.h5"` and `"class_indices.json"` (or your local paths).
+#### 2. Verify model files
+The API loads `waste_model.h5`, `class_indices.json`, and `yolov8n.pt` from the repository root by default. Override the paths with `ECOVISION_MODEL_PATH`, `ECOVISION_CLASS_JSON`, and `ECOVISION_YOLO_WEIGHTS` only if needed.
 
 #### 3. Start the FastAPI backend
 ```powershell
@@ -105,7 +100,7 @@ To preview the React UI with simulated detections:
 
 Import this repository as a Vite project, set **Root Directory** to `frontend`, and use the default Vite build settings (`npm run build`, output `dist`) with Node.js 22.12 or newer. **Try demo** works without a backend or camera permission, and shows simulated results only.
 
-To enable **Start scan** on the deployed site, run the existing FastAPI detector on a separate HTTPS host, set `VITE_API_URL` in Vercel to that host (without `/detect`), and redeploy. Camera frames will go to that API for classification. For local development the default URL is `http://localhost:8000`.
+To enable **Start scan** on the deployed site, deploy the FastAPI detector as a separate Vercel project from the repository root (FastAPI preset, Python 3.12 and Vercel Large Functions support), or use another HTTPS host. Set `VITE_API_URL` in Vercel to that host (without `/detect`), and redeploy. Camera frames will go to that API for classification. For another frontend domain, add its exact origin to the detector's `ECOVISION_ALLOWED_ORIGINS` environment variable and redeploy the detector. For local development the default URL is `http://localhost:8000`.
 
 ---
 

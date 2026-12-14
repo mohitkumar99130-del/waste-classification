@@ -1,27 +1,36 @@
-import os, json, base64, io
-import cv2, numpy as np
-import tensorflow as tf
-from tensorflow.keras.preprocessing.image import img_to_array
-from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
-from ultralytics import YOLO
+import base64
+import json
+import logging
+import os
+from binascii import Error as Base64Error
+from pathlib import Path
+from threading import Lock
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 app = FastAPI(title="Waste Detector API")
+logger = logging.getLogger(__name__)
+ROOT = Path(__file__).resolve().parent
+PUBLIC_ORIGINS = (
+    "https://waste-classification-two.vercel.app",
+    "https://waste-classification-akatsuki-853b.vercel.app",
+)
+EXTRA_ORIGINS = [origin.strip() for origin in os.getenv("ECOVISION_ALLOWED_ORIGINS", "").split(",") if origin.strip()]
+
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=[*PUBLIC_ORIGINS, *EXTRA_ORIGINS],
+    allow_origin_regex=r"http://(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]+)?",
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 # ---------- CONFIG ----------
-MODEL_PATH = r"D:\hackathon project\waste project\waste_model.h5"
-CLASS_JSON = r"D:\hackathon project\waste project\class_indices.json"
-YOLO_WEIGHTS = "yolov8n.pt"
+MODEL_PATH = Path(os.getenv("ECOVISION_MODEL_PATH", ROOT / "waste_model.h5"))
+CLASS_JSON = Path(os.getenv("ECOVISION_CLASS_JSON", ROOT / "class_indices.json"))
+YOLO_WEIGHTS = Path(os.getenv("ECOVISION_YOLO_WEIGHTS", ROOT / "yolov8n.pt"))
 CONF_THRESH = 0.35
 
 CATEGORY_MAP = {
@@ -35,35 +44,47 @@ CATEGORY_MAP = {
     "plastic_bags":"Non-Biodegradable","glass_food_jars":"Non-Biodegradable","ewaste":"Non-Biodegradable",
 }
 
-print("Loading classifier...")
-if os.path.exists(MODEL_PATH):
-    classifier = tf.keras.models.load_model(MODEL_PATH)
-else:
-    print(f"Warning: Model not found at {MODEL_PATH}")
-    classifier = None
+_models = None
+_model_lock = Lock()
+_inference_lock = Lock()
 
-idx_to_label = {}
-if os.path.exists(CLASS_JSON):
-    with open(CLASS_JSON, "r") as f:
-        idx_to_label = json.load(f)
-    idx_to_label = {int(k): v for k, v in idx_to_label.items()}
 
-print("Loading YOLOv8...")
-if os.path.exists(YOLO_WEIGHTS):
-    yolo = YOLO(YOLO_WEIGHTS)
-else:
-    yolo = YOLO("yolov8n.pt")
+def get_models():
+    global _models
+    with _model_lock:
+        if _models is None:
+            os.environ.setdefault("YOLO_CONFIG_DIR", "/tmp/ecovision-ultralytics")
+            os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+            os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "1")
+            os.environ.setdefault("TF_NUM_INTEROP_THREADS", "1")
+            import tensorflow as tf
+            import torch
+            from ultralytics import YOLO
+            torch.set_num_threads(1)
+            with CLASS_JSON.open(encoding="utf-8") as handle:
+                labels = {int(key): value for key, value in json.load(handle).items()}
+            if not MODEL_PATH.is_file() or not YOLO_WEIGHTS.is_file():
+                raise FileNotFoundError("Model files are missing")
+            classifier = tf.keras.models.load_model(MODEL_PATH, compile=False)
+            detector = YOLO(str(YOLO_WEIGHTS))
+            _models = classifier, detector, labels
+    return _models
 
-def prepare_crop(crop_bgr):
+
+def prepare_crop(crop_bgr, cv2, np):
     crop = cv2.cvtColor(crop_bgr, cv2.COLOR_BGR2RGB)
-    crop = cv2.resize(crop, (224,224))
-    arr = img_to_array(crop)
-    arr = np.expand_dims(arr, axis=0)
-    arr = preprocess_input(arr)
-    return arr
+    crop = cv2.resize(crop, (224, 224))
+    return np.expand_dims(crop.astype(np.float32) / 127.5 - 1.0, axis=0)
+
 
 class DetectionRequest(BaseModel):
-    image: str # Base64 encoded image
+    image: str = Field(min_length=4, max_length=2_000_000)
+
+
+@app.get("/healthz")
+def health():
+    return {"status": "ok"}
+
 
 @app.post("/detect")
 async def detect_waste(req: DetectionRequest):
@@ -103,8 +124,9 @@ async def detect_waste(req: DetectionRequest):
                     continue
 
                 try:
-                    inp = prepare_crop(crop)
-                    preds = classifier.predict(inp, verbose=0)[0]
+                    inp = prepare_crop(crop, cv2, np)
+                    with _inference_lock:
+                        preds = classifier(inp, training=False).numpy()[0]
                     idx = int(np.argmax(preds))
                     label_name = idx_to_label.get(idx, f"class_{idx}")
                     conf = float(preds[idx])
@@ -121,9 +143,9 @@ async def detect_waste(req: DetectionRequest):
                         "confidence": conf,
                         "category": cat
                     })
-                except Exception as e:
-                    print("Classifier error:", e)
-                    continue
+                except Exception:
+                    logger.exception("Unable to classify detected object")
+                    raise
 
         mixed_waste = bool(detected_bio and detected_nonbio)
 
@@ -136,9 +158,9 @@ async def detect_waste(req: DetectionRequest):
             "image_size": [w, h]
         }
 
-    except Exception as e:
-        print(f"Error during detection: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+    except Exception as error:
+        logger.exception("Detection failed")
+        raise HTTPException(status_code=503, detail="Detection is currently unavailable") from error
 
 if __name__ == "__main__":
     import uvicorn
