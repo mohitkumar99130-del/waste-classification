@@ -1,0 +1,178 @@
+{
+  "frame_modes": {
+    "single_exact_jpeg": {
+      "old_correct": 43,
+      "new_correct": 203,
+      "unsure": 34,
+      "n": 240,
+      "per_group": {
+        "bio": [
+          103,
+          120
+        ],
+        "non": [
+          100,
+          120
+        ]
+      },
+      "median_ms": 17.82622750010887,
+      "p95_ms": 20.8397027997762
+    },
+    "guided_composites": {
+      "tp": 22,
+      "fp": 1,
+      "fn": 14,
+      "tn": 35,
+      "n": 72,
+      "precision": 0.9565217391304348,
+      "recall": 0.6111111111111112,
+      "f1": 0.7457627118644068,
+      "median_ms": 33.26096499995401
+    }
+  },
+  "object_model": {
+    "v1": {
+      "agnostic_AP": {
+        "ap50": 0.18431971840881364,
+        "ap75": 0.1521753828147813,
+        "map5095": 0.1432591599747638,
+        "gt": 356,
+        "pred": 6872
+      },
+      "known_group_AP": {
+        "ap50": 0.03542687132893444,
+        "ap75": 0.027441977132266357,
+        "map5095": 0.028708187378040574
+      },
+      "operating": {
+        "gt": 356,
+        "pred": 90,
+        "tp": 39,
+        "fp": 51,
+        "fn": 317,
+        "tn": null,
+        "precision": 0.43333333333333335,
+        "recall": 0.10955056179775281,
+        "f1": 0.17488789237668162,
+        "specificity": null,
+        "accuracy": null
+      },
+      "natural_alert": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 33,
+        "tn": 63,
+        "precision": 0.6666666666666666,
+        "recall": 0.05714285714285714,
+        "f1": 0.10526315789473684,
+        "specificity": 0.984375,
+        "accuracy": 0.6565656565656566
+      },
+      "controlled_alert": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 35,
+        "tn": 36,
+        "precision": 1.0,
+        "recall": 0.027777777777777776,
+        "f1": 0.05405405405405406,
+        "specificity": 1.0,
+        "accuracy": 0.5138888888888888
+      },
+      "median_ms": 163.22543899968878
+    },
+    "v2": {
+      "agnostic_AP": {
+        "ap50": 0.43096018608517056,
+        "ap5095": 0.290557205940916
+      },
+      "known_group_AP": {
+        "ap50": 0.1723933922812567,
+        "ap5095": 0.12367630001814808
+      },
+      "known_group_per": {
+        "bio": {
+          "ap50": 0.0264026402640264,
+          "ap5095": 0.021122112211221122
+        },
+        "non": {
+          "ap50": 0.318384144298487,
+          "ap5095": 0.22623048782507504
+        }
+      },
+      "operating": {
+        "ap": 0.2915292684891334,
+        "gt": 356,
+        "tp": 118,
+        "fp": 64,
+        "fn": 238,
+        "precision": 0.6483516483516484,
+        "recall": 0.33146067415730335,
+        "f1": 0.43866171003717475
+      },
+      "natural_alert": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 35,
+        "tn": 64,
+        "recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      },
+      "controlled_alert": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 33,
+        "tn": 35,
+        "recall": 0.08333333333333333,
+        "precision": 0.75,
+        "f1": 0.15
+      },
+      "median_ms": 90.45975000026374,
+      "p95_ms": 261.4231538002059
+    },
+    "natural_frames": 123,
+    "fully_mapped_frames": 99,
+    "controlled_frames": 72,
+    "locked_model_config": {
+      "thresholds": [
+        0.46,
+        0.22,
+        0.32
+      ],
+      "image_size": 512,
+      "validation": {
+        "frames": 39,
+        "macro_known_box_f1": 0.3717948717948718,
+        "macro_criteria_precision_micro": 0.46551724137931033,
+        "counts": {
+          "0": {
+            "fn": 4,
+            "tp": 1
+          },
+          "1": {
+            "fn": 40,
+            "tp": 24,
+            "fp": 29
+          },
+          "2": {
+            "fn": 43,
+            "tp": 2,
+            "fp": 2
+          }
+        },
+        "mixed": [
+          35,
+          0,
+          4,
+          0
+        ]
+      }
+    }
+  },
+  "notes": [
+    "Same fixed inputs as the original benchmark",
+    "One waste item or one per side as specified by the mode",
+    "No new production latency measurement in these data"
+  ]
+}

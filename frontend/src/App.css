@@ -109,3 +109,16 @@
   .panel-icon { width: 32px; height: 32px; }
   .button { padding-inline: 11px; }
 }
+
+.mode-group { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+.mode-group button { color: #244c36; background: #f3f8f3; border: 1px solid #c7dccb; padding: 8px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.mode-group button[aria-pressed=true] { background: #205239; color: #fff; border-color: #205239; }
+.mode-group button:disabled { opacity: .62; cursor: default; }
+.mode-help { margin: 6px 0 12px; color: #4d6758; font-size: 12px; }
+.photo-frame { width: 100%; position: relative; }
+.photo-frame img { display: block; width: 100%; object-fit: contain; max-height: 490px; }
+.estimate { padding: 12px 14px; border: 1px solid #dceade; background: #f2f8ef; border-radius: 12px; color: #225739; }
+.estimate-label { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; font-weight: 700; }
+.estimate h3 { margin: 5px 0; font-size: 19px; }
+.estimate p:not(.estimate-label) { margin: 0; font-size: 12px; line-height: 1.5; }
+.guide-divider { position: absolute; inset: 0 auto 0 50%; width: 0; border-left: 2px dashed #fff9; pointer-events: none; }

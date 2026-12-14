@@ -4,8 +4,8 @@
   "functions": {
     "api.py": {
       "maxDuration": 90,
-      "includeFiles": "{waste_model.h5,yolov8n.pt,class_indices.json}",
-      "excludeFiles": "{frontend/**,project/**,runs/**,alarm.mp3}"
+      "includeFiles": "{waste_model.h5,waste-v2.pt,scene-head.npz,model-v2.json}",
+      "excludeFiles": "{frontend/**,project/**,runs/**,tests/**,scripts/**,alarm.mp3,yolov8n.pt}"
     }
   }
 }

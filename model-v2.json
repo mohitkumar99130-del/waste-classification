@@ -1,0 +1,35 @@
+{
+  "thresholds": [
+    0.46,
+    0.22,
+    0.32
+  ],
+  "image_size": 512,
+  "validation": {
+    "frames": 39,
+    "macro_known_box_f1": 0.3717948717948718,
+    "macro_criteria_precision_micro": 0.46551724137931033,
+    "counts": {
+      "0": {
+        "fn": 4,
+        "tp": 1
+      },
+      "1": {
+        "fn": 40,
+        "tp": 24,
+        "fp": 29
+      },
+      "2": {
+        "fn": 43,
+        "tp": 2,
+        "fp": 2
+      }
+    },
+    "mixed": [
+      35,
+      0,
+      4,
+      0
+    ]
+  }
+}

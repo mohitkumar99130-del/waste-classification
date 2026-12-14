@@ -74,6 +74,11 @@ export default function App() {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const attempt = useRef(0);
+  const imageInput = useRef(null);
+  const fileRequest = useRef(null);
+  const photoUrlRef = useRef('');
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [scanKind, setScanKind] = useState('single');
   const [mode, setMode] = useState('idle');
   const [frame, setFrame] = useState(null);
   const [videoSize, setVideoSize] = useState(null);
@@ -84,6 +89,10 @@ export default function App() {
 
   function reset() {
     attempt.current += 1;
+    fileRequest.current?.abort();
+    if (photoUrlRef.current) URL.revokeObjectURL(photoUrlRef.current);
+    photoUrlRef.current = '';
+    setPhotoUrl('');
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
@@ -119,8 +128,57 @@ export default function App() {
     }
   }
 
+  async function scanPhoto(event) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    reset();
+    if (file.size > 12_000_000) {
+      setError('Choose a photo smaller than 12 MB.');
+      return;
+    }
+    const token = attempt.current;
+    const request = new AbortController();
+    fileRequest.current = request;
+    setMode('uploading');
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file);
+      if (token !== attempt.current) return;
+      const scale = Math.min(1, 960 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Image processing unsupported');
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const jpeg = canvas.toDataURL('image/jpeg', 0.8);
+      photoUrlRef.current = URL.createObjectURL(file);
+      setPhotoUrl(photoUrlRef.current);
+      const response = await axios.post(`${API}/detect`, { image: jpeg, mode: scanKind }, { signal: request.signal, timeout: 50000 });
+      if (!response.data?.success || !Array.isArray(response.data.items)) throw new Error('Invalid response');
+      if (request.signal.aborted || token !== attempt.current) return;
+      setFrame(response.data);
+      setMode('photo');
+    } catch {
+      if (request.signal.aborted || token !== attempt.current) return;
+      if (!photoUrlRef.current) {
+        setError('Could not read this photo. Try a JPG or PNG.');
+        setMode('idle');
+      } else {
+        setError('The photo could not be analyzed. Try a clearer photo or try again.');
+        setMode('photo');
+      }
+    } finally {
+      bitmap?.close();
+      if (fileRequest.current === request) fileRequest.current = null;
+    }
+  }
+
   useEffect(() => () => {
     attempt.current += 1;
+    fileRequest.current?.abort();
+    if (photoUrlRef.current) URL.revokeObjectURL(photoUrlRef.current);
     streamRef.current?.getTracks().forEach((track) => track.stop());
   }, []);
 
@@ -146,7 +204,7 @@ export default function App() {
       canvas.height = height;
       try {
         context.drawImage(video, 0, 0, width, height);
-        const response = await axios.post(`${API}/detect`, { image: canvas.toDataURL('image/jpeg', 0.8) },
+        const response = await axios.post(`${API}/detect`, { image: canvas.toDataURL('image/jpeg', 0.8), mode: scanKind },
           { signal: controller.signal, timeout: 50000 });
         if (response.data?.success !== true || !Array.isArray(response.data.items)) throw new Error('Invalid response');
         if (controller.signal.aborted || token !== attempt.current) return;
@@ -165,11 +223,16 @@ export default function App() {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [active]);
+  }, [active, scanKind]);
 
   const dimensions = frame?.image_size || (videoSize ? [videoSize.width, videoSize.height] : []);
   const items = results?.items || [];
-  const status = demo ? 'Demo mode' : active ? (error ? 'Reconnecting' : 'Camera live') : mode === 'starting' ? 'Connecting' : 'Standby';
+  const photo = mode === 'photo' || mode === 'uploading';
+  const busy = active || mode === 'starting' || mode === 'uploading';
+  const singleResult = !demo && results?.mode === 'single';
+  const guidedResult = !demo && results?.mode === 'guided';
+  const estimate = singleResult ? results.frame_estimate : null;
+  const status = demo || results?.mock ? 'Demo mode' : active ? (error ? 'Reconnecting' : 'Camera live') : mode === 'starting' ? 'Connecting' : mode === 'uploading' ? 'Analyzing photo' : photo ? 'Photo' : 'Standby';
 
   return (
     <div className="site">
@@ -190,12 +253,18 @@ export default function App() {
           <section className="panel scanner" aria-labelledby="scanner-title">
             <div className="panel-head">
               <div className="panel-heading"><span className="panel-icon"><ScanLine size={21} /></span>
-                <div><h2 id="scanner-title">Waste scanner</h2><p>Live camera and detection overlay</p></div>
+                <div><h2 id="scanner-title">Waste scanner</h2><p>Scan with your camera or choose a photo</p></div>
               </div>
               <span className={`status ${active && !error ? 'live' : ''} ${demo ? 'is-demo' : ''}`}><i />{status}</span>
             </div>
+            <div className="mode-group" role="group" aria-label="Scan mode">
+              <button type="button" aria-pressed={scanKind === 'single'} disabled={busy} onClick={() => { reset(); setScanKind('single'); }}>Single item</button>
+              <button type="button" aria-pressed={scanKind === 'guided'} disabled={busy} onClick={() => { reset(); setScanKind('guided'); }}>Two items (guided)</button>
+              <button type="button" aria-pressed={scanKind === 'objects'} disabled={busy} onClick={() => { reset(); setScanKind('objects'); }}>Multiple items</button>
+            </div>
+            <p className="mode-help">{scanKind === 'single' ? 'Center one waste item. The model estimates the material group for the whole frame.' : scanKind === 'guided' ? 'Place one item on each side of the line. Keep the middle empty.' : 'Experimental: separate visible items for boxes. Use Guided mode for a two-item mixed check.'}</p>
             <div className="preview">
-              <div className="preview-top"><span><span className="feed-dot" /> {demo ? 'SAMPLE FRAME' : 'CAMERA VIEW'}</span><span>{demo ? 'SIMULATED' : '01 / LIVE FEED'}</span></div>
+              <div className="preview-top"><span><span className="feed-dot" /> {demo ? 'SAMPLE FRAME' : photo ? 'PHOTO' : 'CAMERA VIEW'}</span><span>{demo ? 'SIMULATED' : photo ? 'SELECTED FILE' : '01 / LIVE FEED'}</span></div>
               <div className="preview-body">
                 <div className="live-frame" hidden={!active} style={{ aspectRatio: videoSize ? `${videoSize.width} / ${videoSize.height}` : '4 / 3' }}>
                   <video ref={videoRef} autoPlay playsInline muted aria-label="Live camera"
@@ -207,20 +276,24 @@ export default function App() {
                     }}
                     className={videoSize?.mirrored ? 'mirror' : ''} />
                   <Boxes items={frame?.items} width={dimensions[0]} height={dimensions[1]} mirrored={videoSize?.mirrored} />
+                  {scanKind === 'guided' && <div className="guide-divider" aria-hidden="true" />}
                 </div>
                 {demo && <DemoScene />}
-                {!active && !demo && <div className="standby">
+                {photoUrl && photo && <div className="photo-frame"><img src={photoUrl} alt="Selected waste photo" /><Boxes items={frame?.items} width={dimensions[0]} height={dimensions[1]} />{scanKind === 'guided' && <div className="guide-divider" aria-hidden="true" />}</div>}
+                {!active && !demo && !(photo && photoUrl) && <div className="standby">
                   <div className="focus-frame"><Camera size={31} strokeWidth={1.5} /></div>
-                  <strong>{mode === 'starting' ? 'Connecting to camera' : 'Camera is off'}</strong>
+                  <strong>{mode === 'starting' ? 'Connecting to camera' : mode === 'uploading' ? 'Preparing photo' : 'Camera is off'}</strong>
                   <p>{mode === 'starting' ? 'Allow camera access when your browser asks.' : API ? 'Start a scan to see what belongs in each group.' : 'Try the demo to see how waste is sorted.'}</p>
                 </div>}
               </div>
             </div>
             {error && <p className="error" role="alert"><AlertTriangle size={17} />{error}</p>}
             <div className="controls">
-              {active || mode === 'starting'
+              {busy
                 ? <button type="button" className="button button-stop" onClick={reset}><Square size={16} />{active ? 'Stop scan' : 'Cancel'}</button>
                 : <button type="button" className="button button-primary" disabled={!API} onClick={startCamera}><Camera size={18} />Start scan</button>}
+              <input ref={imageInput} type="file" hidden aria-label="Waste photo" accept="image/*" onChange={scanPhoto} />
+              <button type="button" className="button button-secondary" disabled={!API || busy} onClick={() => imageInput.current?.click()}>Choose photo</button>
               <button type="button" className="button button-secondary" onClick={() => { reset(); if (!demo) setMode('demo'); }}><FlaskConical size={17} />{demo ? 'Exit demo' : 'Try demo'}</button>
             </div>
             <p className="scanner-note">{demo ? 'Sample results only. No camera or detection API is used.' : !API ? 'Live detection is not connected on this site. Try the sample demo.' : 'Live scanning sends camera frames to the configured detection API.'}</p>
@@ -229,20 +302,33 @@ export default function App() {
           <section className="panel analysis" aria-labelledby="analysis-title">
             <div className="panel-head">
               <div className="panel-heading"><span className="panel-icon"><ArrowDownRight size={21} /></span>
-                <div><h2 id="analysis-title">Scan results</h2><p>{demo ? 'Simulated results' : 'Updates with each detection'}</p></div>
+                <div><h2 id="analysis-title">Scan results</h2><p>{demo || results?.mock ? 'Simulated results' : 'Updates with each detection'}</p></div>
               </div>
             </div>
             {results?.mixed_waste && <div className="mixed" role="status"><AlertTriangle size={18} /><div><strong>Mixed waste detected</strong><p>Separate the two categories before disposal.</p></div></div>}
-            <div className="categories">
-              <Category category={BIO} labels={results?.detected_bio || []} />
-              <Category category={NONBIO} labels={results?.detected_nonbio || []} />
-            </div>
-            <div className="detections">
-              <h3>Detected objects <span>{items.length}</span></h3>
-              {items.length ? <ul>{items.map((item, index) => (
-                <li key={index}><span className={`item-dot ${kind(item.category)}`} /><div><strong>{format(item.label)}</strong><small>{item.category}</small></div><span className="confidence">{percent(item.confidence) || (demo ? 'Sample' : '—')}</span></li>
-              ))}</ul> : <p className="empty" role="status">{error && active ? 'Waiting for the detector to reconnect.' : active ? (results ? 'No objects detected. Try centering one item in the frame.' : 'Waiting for the first camera frame…') : API ? 'Start a scan or try the demo to see results here.' : 'Try the demo to see sample results here.'}</p>}
-            </div>
+            {singleResult ? (
+              <div className="estimate" role="status">
+                <p className="estimate-label">Whole-frame estimate</p>
+                <h3>{estimate?.category || 'Uncertain'}</h3>
+                <p>{estimate ? `Model score: ${percent(estimate.confidence)}. This is a frame-level estimate, not an object box.` : 'Center one waste item in better light and try again.'}</p>
+              </div>
+            ) : guidedResult ? <div className="estimate" role="status">
+              <p className="estimate-label">Guided two-item estimates</p>
+              <p><b>Left:</b> {(videoSize?.mirrored ? results.slot_estimates?.right : results.slot_estimates?.left)?.category || 'Uncertain'}</p>
+              <p><b>Right:</b> {(videoSize?.mirrored ? results.slot_estimates?.left : results.slot_estimates?.right)?.category || 'Uncertain'}</p>
+              <p>These are side-of-frame estimates. Use one item on each side.</p>
+            </div> : <>
+              <div className="categories">
+                <Category category={BIO} labels={results?.detected_bio || []} />
+                <Category category={NONBIO} labels={results?.detected_nonbio || []} />
+              </div>
+              <div className="detections">
+                <h3>Detected objects <span>{items.length}</span></h3>
+                {items.length ? <ul>{items.map((item, index) => (
+                  <li key={index}><span className={`item-dot ${kind(item.category)}`} /><div><strong>{format(item.label)}</strong><small>{item.category}</small></div><span className="confidence">{percent(item.confidence) || (demo ? 'Sample' : '—')}</span></li>
+                ))}</ul> : <p className="empty" role="status">{error && active ? 'Waiting for the API to reconnect.' : mode === 'uploading' ? 'Analyzing your photo…' : results ? 'No confident waste objects detected. Try better light or bring the camera closer.' : active ? 'Waiting for the first camera frame…' : API ? 'Start a scan or choose a waste photo.' : 'Try the demo to see sample results here.'}</p>}
+              </div>
+            </>}
           </section>
         </div>
         <section id="guide" className="sorting-guide" aria-labelledby="guide-title">
