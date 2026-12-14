@@ -4,7 +4,9 @@ import { AlertTriangle, ArrowDownRight, Camera, CircleHelp, FlaskConical, Leaf, 
 import './App.css';
 
 const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-const API = (import.meta.env.VITE_API_URL?.trim() || (isLocal || import.meta.env.DEV ? 'http://localhost:8000' : '')).replace(/\/$/, '');
+const productionHosts = ['waste-classification-two.vercel.app', 'waste-classification-akatsuki-853b.vercel.app'];
+const hostedAPI = productionHosts.includes(window.location.hostname) ? 'https://ecovision-detector.vercel.app' : '';
+const API = (import.meta.env.VITE_API_URL?.trim() || (isLocal || import.meta.env.DEV ? 'http://localhost:8000' : hostedAPI)).replace(/\/$/, '');
 const BIO = 'Biodegradable';
 const NONBIO = 'Non-Biodegradable';
 const demoItems = [

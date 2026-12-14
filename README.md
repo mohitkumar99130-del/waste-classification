@@ -33,7 +33,7 @@ waste project/
 ## Prerequisites
 
 - **Python 3.10 – 3.12** (recommended for TensorFlow compatibility)
-- **Node.js 18+** and **npm**
+- **Node.js 22.12+** and **npm**
 - A webcam (for the React web app or OpenCV mode) or an IP Webcam app URL on the same Wi-Fi network
 
 ---
@@ -97,6 +97,8 @@ To preview the React UI with simulated detections:
 ---
 
 ### Deploy the frontend on Vercel
+
+The [production EcoVision site](https://waste-classification-two.vercel.app/) already uses the [hosted detection API](https://ecovision-detector.vercel.app/healthz).
 
 Import this repository as a Vite project, set **Root Directory** to `frontend`, and use the default Vite build settings (`npm run build`, output `dist`) with Node.js 22.12 or newer. **Try demo** works without a backend or camera permission, and shows simulated results only.
 
