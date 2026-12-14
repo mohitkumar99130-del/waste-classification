@@ -12,7 +12,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 import numpy as np
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 from pydantic import BaseModel, Field
 from waste_engine import ASSETS, BACKBONE, CONFIG, DETECTOR_WEIGHTS, Engine, SCENE_WEIGHTS, VERSION
 
@@ -68,6 +68,11 @@ def decode_image(data: str):
             w,h = meta.size
             if min(w,h) < 16 or max(w,h) > MAX_DIM:
                 raise HTTPException(400, f"Image dimensions must be between 16 and {MAX_DIM} pixels")
+            # OpenCV does not apply EXIF orientation to WebP. Use display-facing
+            # pixels here so detector box coordinates agree with the preview.
+            if meta.format == "WEBP" and meta.getexif().get(274, 1) != 1:
+                oriented = ImageOps.exif_transpose(meta).convert("RGB")
+                return cv2.cvtColor(np.asarray(oriented), cv2.COLOR_RGB2BGR)
         image = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
     except (Base64Error, UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError, cv2.error) as error:
         raise HTTPException(400, "Invalid image data") from error

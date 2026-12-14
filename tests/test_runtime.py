@@ -19,6 +19,22 @@ class RuntimeTest(unittest.TestCase):
             x=decode_image(self.image(fmt=fmt))
             self.assertEqual(x.shape,(64,96,3))
 
+    def test_oriented_webp_has_display_coordinates_and_bgr_pixels(self):
+        data = BytesIO()
+        photo = Image.new("RGB", (80, 40), "red")
+        photo.paste("blue", (0, 0, 40, 40))
+        exif = Image.Exif()
+        exif[274] = 6
+        photo.save(data, format="WEBP", lossless=True, exif=exif)
+        frame = decode_image(base64.b64encode(data.getvalue()).decode())
+        self.assertEqual(frame.shape, (80, 40, 3))
+        self.assertEqual(frame[10, 10].tolist(), [255, 0, 0])
+        self.assertEqual(frame[60, 10].tolist(), [0, 0, 255])
+
+    def test_unrotated_webp_keeps_display_coordinates(self):
+        frame = decode_image(self.image(fmt="WEBP"))
+        self.assertEqual(frame.shape, (64, 96, 3))
+
     def test_invalid_or_oversize(self):
         for payload in ("####",self.image(w=1921),self.image(w=12),self.image(fmt="GIF")):
             with self.assertRaises(HTTPException) as cm:decode_image(payload)
