@@ -53,7 +53,9 @@ def get_models():
     global _models
     with _model_lock:
         if _models is None:
-            os.environ.setdefault("YOLO_CONFIG_DIR", "/tmp/ecovision-ultralytics")
+            os.environ.setdefault("YOLO_CONFIG_DIR", "/tmp")
+            os.environ.setdefault("MPLCONFIGDIR", "/tmp/ecovision-matplotlib")
+            os.environ.setdefault("XDG_CACHE_HOME", "/tmp/ecovision-cache")
             os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
             os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "1")
             os.environ.setdefault("TF_NUM_INTEROP_THREADS", "1")
@@ -87,21 +89,26 @@ def health():
 
 
 @app.post("/detect")
-async def detect_waste(req: DetectionRequest):
-    if not classifier or not yolo:
-        raise HTTPException(status_code=500, detail="Models are not loaded.")
+def detect_waste(req: DetectionRequest):
+    import cv2
+    import numpy as np
 
     try:
-        # Decode base64 image
-        image_data = base64.b64decode(req.image.split(",")[-1] if "," in req.image else req.image)
-        np_arr = np.frombuffer(image_data, np.uint8)
-        frame = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
-        
-        if frame is None:
-            raise HTTPException(status_code=400, detail="Invalid image data")
+        image_data = base64.b64decode(req.image.rsplit(",", 1)[-1], validate=True)
+        frame = cv2.imdecode(np.frombuffer(image_data, np.uint8), cv2.IMREAD_COLOR)
+    except (Base64Error, ValueError, cv2.error) as error:
+        raise HTTPException(status_code=400, detail="Invalid image data") from error
 
-        h, w = frame.shape[:2]
-        results = yolo(frame, conf=CONF_THRESH, verbose=False)[0]
+    if frame is None:
+        raise HTTPException(status_code=400, detail="Invalid image data")
+    h, w = frame.shape[:2]
+    if not (0 < h <= 1920 and 0 < w <= 1920):
+        raise HTTPException(status_code=400, detail="Image dimensions exceed the limit")
+
+    try:
+        classifier, yolo, idx_to_label = get_models()
+        with _inference_lock:
+            results = yolo(frame, conf=CONF_THRESH, device="cpu", verbose=False)[0]
 
         detected_bio = set()
         detected_nonbio = set()
