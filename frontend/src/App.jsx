@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { AlertTriangle, ArrowDownRight, Camera, CircleHelp, FlaskConical, Leaf, Recycle, ScanLine, Square, Trash2 } from 'lucide-react';
+import { mixedOutcome } from './mixedOutcome.js';
 import './App.css';
 
 const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
@@ -19,7 +20,7 @@ const kind = (category) => category === BIO ? 'bio' : category === NONBIO ? 'non
 const percent = (confidence) => Number.isFinite(confidence) ? `${Math.round(confidence * 100)}%` : null;
 
 function Boxes({ items = [], width, height, mirrored = false }) {
-  if (!width || !height) return null;
+  if (!items.length || !width || !height) return null;
   return <svg className="boxes" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
     {items.map((item, index) => {
       if (!Array.isArray(item.box) || item.box.length !== 4 || !item.box.every(Number.isFinite)) return null;
@@ -75,6 +76,8 @@ export default function App() {
   const streamRef = useRef(null);
   const attempt = useRef(0);
   const imageInput = useRef(null);
+  const singleModeButton = useRef(null);
+  const focusSingleMode = useRef(false);
   const fileRequest = useRef(null);
   const photoUrlRef = useRef('');
   const [photoUrl, setPhotoUrl] = useState('');
@@ -101,6 +104,18 @@ export default function App() {
     setVideoSize(null);
     setMode('idle');
   }
+
+  function rescanSingleItem() {
+    reset();
+    focusSingleMode.current = true;
+    setScanKind('single');
+  }
+
+  useEffect(() => {
+    if (scanKind !== 'single' || !focusSingleMode.current) return;
+    focusSingleMode.current = false;
+    singleModeButton.current?.focus();
+  }, [scanKind]);
 
   async function startCamera() {
     reset();
@@ -231,6 +246,9 @@ export default function App() {
   const busy = active || mode === 'starting' || mode === 'uploading';
   const singleResult = !demo && results?.mode === 'single';
   const guidedResult = !demo && results?.mode === 'guided';
+  const sceneOutcome = mixedOutcome(results, demo);
+  const unconfirmed = sceneOutcome === 'unconfirmed';
+  const overlayItems = unconfirmed ? [] : frame?.items;
   const estimate = singleResult ? results.frame_estimate : null;
   const status = demo || results?.mock ? 'Demo mode' : active ? (error ? 'Reconnecting' : 'Camera live') : mode === 'starting' ? 'Connecting' : mode === 'uploading' ? 'Analyzing photo' : photo ? 'Photo' : 'Standby';
 
@@ -258,11 +276,11 @@ export default function App() {
               <span className={`status ${active && !error ? 'live' : ''} ${demo ? 'is-demo' : ''}`}><i />{status}</span>
             </div>
             <div className="mode-group" role="group" aria-label="Scan mode">
-              <button type="button" aria-pressed={scanKind === 'single'} disabled={busy} onClick={() => { reset(); setScanKind('single'); }}>Single item</button>
+              <button ref={singleModeButton} type="button" aria-pressed={scanKind === 'single'} disabled={busy} onClick={() => { reset(); setScanKind('single'); }}>Single item</button>
               <button type="button" aria-pressed={scanKind === 'guided'} disabled={busy} onClick={() => { reset(); setScanKind('guided'); }}>Two items (guided)</button>
               <button type="button" aria-pressed={scanKind === 'objects'} disabled={busy} onClick={() => { reset(); setScanKind('objects'); }}>Multiple items</button>
             </div>
-            <p className="mode-help">{scanKind === 'single' ? 'Center one waste item. The model estimates the material group for the whole frame.' : scanKind === 'guided' ? 'Place one item on each side of the line. Keep the middle empty.' : 'Experimental: separate visible items for boxes. Use Guided mode for a two-item mixed check.'}</p>
+            <p className="mode-help">{scanKind === 'single' ? 'Center one waste item. The model estimates the material group for the whole frame.' : scanKind === 'guided' ? 'Place one item on each side of the line. Keep the middle empty.' : 'Experimental: this mode may miss items in a pile. For sorting, scan one item at a time.'}</p>
             <div className="preview">
               <div className="preview-top"><span><span className="feed-dot" /> {demo ? 'SAMPLE FRAME' : photo ? 'PHOTO' : 'CAMERA VIEW'}</span><span>{demo ? 'SIMULATED' : photo ? 'SELECTED FILE' : '01 / LIVE FEED'}</span></div>
               <div className="preview-body">
@@ -275,11 +293,11 @@ export default function App() {
                       setVideoSize({ width: video.videoWidth, height: video.videoHeight, mirrored: facing === 'user' });
                     }}
                     className={videoSize?.mirrored ? 'mirror' : ''} />
-                  <Boxes items={frame?.items} width={dimensions[0]} height={dimensions[1]} mirrored={videoSize?.mirrored} />
+                  <Boxes items={overlayItems} width={dimensions[0]} height={dimensions[1]} mirrored={videoSize?.mirrored} />
                   {scanKind === 'guided' && <div className="guide-divider" aria-hidden="true" />}
                 </div>
                 {demo && <DemoScene />}
-                {photoUrl && photo && <div className="photo-frame"><img src={photoUrl} alt="Selected waste photo" /><Boxes items={frame?.items} width={dimensions[0]} height={dimensions[1]} />{scanKind === 'guided' && <div className="guide-divider" aria-hidden="true" />}</div>}
+                {photoUrl && photo && <div className="photo-frame"><img src={photoUrl} alt="Selected waste photo" /><Boxes items={overlayItems} width={dimensions[0]} height={dimensions[1]} />{scanKind === 'guided' && <div className="guide-divider" aria-hidden="true" />}</div>}
                 {!active && !demo && !(photo && photoUrl) && <div className="standby">
                   <div className="focus-frame"><Camera size={31} strokeWidth={1.5} /></div>
                   <strong>{mode === 'starting' ? 'Connecting to camera' : mode === 'uploading' ? 'Preparing photo' : 'Camera is off'}</strong>
@@ -305,7 +323,14 @@ export default function App() {
                 <div><h2 id="analysis-title">Scan results</h2><p>{demo || results?.mock ? 'Simulated results' : 'Updates with each detection'}</p></div>
               </div>
             </div>
-            {results?.mixed_waste && <div className="mixed" role="status"><AlertTriangle size={18} /><div><strong>Mixed waste detected</strong><p>Separate the two categories before disposal.</p></div></div>}
+            {(sceneOutcome === 'confirmed' || sceneOutcome === 'sample') && <div className="mixed" role="status"><AlertTriangle size={18} /><div><strong>{sceneOutcome === 'sample' ? 'Mixed waste detected (sample)' : 'Mixed waste detected'}</strong><p>{sceneOutcome === 'sample' ? 'Separate the two categories before disposal.' : 'Both categories were flagged. Scan any other items separately before disposal.'}</p></div></div>}
+            {unconfirmed && <div className="rescan">
+              <div className="mixed" role="status"><AlertTriangle size={18} /><div>
+                <strong>Mixed waste not confirmed</strong>
+                <p>The scan may have missed items. Don’t use this result to sort the whole pile. Spread out overlapping items and scan one item at a time.</p>
+              </div></div>
+              <button type="button" className="button button-secondary" onClick={rescanSingleItem}>Rescan one item at a time</button>
+            </div>}
             {singleResult ? (
               <div className="estimate" role="status">
                 <p className="estimate-label">Whole-frame estimate</p>
@@ -317,7 +342,7 @@ export default function App() {
               <p><b>Left:</b> {(videoSize?.mirrored ? results.slot_estimates?.right : results.slot_estimates?.left)?.category || 'Uncertain'}</p>
               <p><b>Right:</b> {(videoSize?.mirrored ? results.slot_estimates?.left : results.slot_estimates?.right)?.category || 'Uncertain'}</p>
               <p>These are side-of-frame estimates. Use one item on each side.</p>
-            </div> : <>
+            </div> : unconfirmed ? null : <>
               <div className="categories">
                 <Category category={BIO} labels={results?.detected_bio || []} />
                 <Category category={NONBIO} labels={results?.detected_nonbio || []} />
