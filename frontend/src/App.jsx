@@ -1,260 +1,254 @@
-import React, { useRef, useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
-import { Camera, AlertCircle, Leaf, Trash2, Zap, Play, Square } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AlertTriangle, ArrowDownRight, Camera, CircleHelp, FlaskConical, Leaf, Recycle, ScanLine, Square, Trash2 } from 'lucide-react';
 import './App.css';
 
-function App() {
+const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+const API = (import.meta.env.VITE_API_URL?.trim() || (isLocal || import.meta.env.DEV ? 'http://localhost:8000' : '')).replace(/\/$/, '');
+const BIO = 'Biodegradable';
+const NONBIO = 'Non-Biodegradable';
+const demoItems = [
+  { label: 'food_waste', category: BIO, box: [109, 110, 277, 275] },
+  { label: 'plastic_bottle', category: NONBIO, box: [378, 71, 499, 277] },
+];
+const demoResult = { detected_bio: ['food_waste'], detected_nonbio: ['plastic_bottle'], mixed_waste: true, items: demoItems };
+const format = (label) => label.replaceAll('_', ' ');
+const kind = (category) => category === BIO ? 'bio' : category === NONBIO ? 'nonbio' : 'unknown';
+const percent = (confidence) => Number.isFinite(confidence) ? `${Math.round(confidence * 100)}%` : null;
+
+function Boxes({ items = [], width, height, mirrored = false }) {
+  if (!width || !height) return null;
+  return <svg className="boxes" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+    {items.map((item, index) => {
+      if (!Array.isArray(item.box) || item.box.length !== 4 || !item.box.every(Number.isFinite)) return null;
+      const [x1, y1, x2, y2] = item.box;
+      const x = mirrored ? width - x2 : x1;
+      const y = Math.max(0, y1 - 20);
+      const confidence = percent(item.confidence);
+      const label = format(item.label) + (confidence ? ' · ' + confidence : '');
+      const w = Math.min(width, Math.max(62, label.length * 6.8 + 16));
+      const labelX = Math.min(Math.max(0, x), width - w);
+      return <g key={index} className={kind(item.category)}>
+        <rect className="outline" x={x} y={y1} width={x2-x1} height={y2-y1} rx="5" />
+        <rect className="tag" x={labelX} y={y} width={w} height="20" rx="4" />
+        <text x={labelX+8} y={y+14}>{label}</text>
+      </g>;
+    })}
+  </svg>;
+}
+
+function DemoScene() {
+  return <div className="demo-scene">
+    <svg viewBox="0 0 608 340" aria-label="Illustrated demo of food waste and a plastic bottle" role="img">
+      <ellipse cx="304" cy="278" rx="230" ry="31" fill="#102d23" />
+      <path d="M195 143c-69-43-94 47-51 97 15 18 29 16 48 8 22 9 40 11 53-7 38-51 16-135-50-98Z" fill="#a25347" />
+      <path d="M196 144c-39-19-63 7-65 36-2 33 27 74 48 71-29-18-39-76 17-107Z" fill="#c57b63" />
+      <path d="M194 147c2-23 2-35 16-47" fill="none" stroke="#d0a981" strokeWidth="6" strokeLinecap="round" />
+      <path d="M202 127c11-26 33-26 44-20-12 15-27 23-44 20Z" fill="#79aa61" />
+      <path d="M426 95h29v20c0 10 20 17 24 32l8 95c1 16-8 24-21 24h-51c-16 0-23-8-21-24l8-95c2-15 24-22 24-32Z" fill="#729b92" />
+      <path d="M433 105v17c-5 15-20 15-24 33l-7 85c-1 12 1 18 8 22" stroke="#b1cebf" strokeWidth="5" fill="none" strokeLinecap="round" />
+      <rect x="424" y="83" width="33" height="18" rx="4" fill="#e5b876" />
+      <path d="M400 171h81l4 41h-89Z" fill="#d6e2a9" />
+      <path d="M437 185h14m-19 9h22" stroke="#395a44" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+    <Boxes items={demoItems} width={608} height={340} />
+  </div>;
+}
+
+function Category({ category, labels }) {
+  const isBio = category === BIO;
+  const Icon = isBio ? Leaf : Trash2;
+  return <article className={`category ${kind(category)}`}>
+    <div className="category-head">
+      <span className="category-icon"><Icon size={18} /></span>
+      <h3>{category}</h3>
+      <span className="count" aria-label={`${labels.length} unique labels`}>{labels.length}</span>
+    </div>
+    <p>{labels.length ? labels.map(format).join(', ') : 'No matches in this frame'}</p>
+  </article>;
+}
+
+export default function App() {
   const videoRef = useRef(null);
-  const canvasRef = useRef(null);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [results, setResults] = useState(null);
-  const [error, setError] = useState(null);
-  const [active, setActive] = useState(false);
+  const streamRef = useRef(null);
+  const attempt = useRef(0);
+  const [mode, setMode] = useState('idle');
+  const [frame, setFrame] = useState(null);
+  const [videoSize, setVideoSize] = useState(null);
+  const [error, setError] = useState('');
+  const active = mode === 'live';
+  const demo = mode === 'demo';
+  const results = demo ? demoResult : frame;
 
-  // Initialize camera
-  const startCamera = async () => {
+  function reset() {
+    attempt.current += 1;
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    if (videoRef.current) videoRef.current.srcObject = null;
+    setError('');
+    setFrame(null);
+    setVideoSize(null);
+    setMode('idle');
+  }
+
+  async function startCamera() {
+    reset();
+    setMode('starting');
+    const token = attempt.current;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: 'environment', width: { ideal: 640 }, height: { ideal: 480 } } 
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error('unavailable');
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 480 } },
+        audio: false,
       });
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
+      if (token !== attempt.current || !videoRef.current) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
       }
-      setActive(true);
-      setError(null);
+      streamRef.current = stream;
+      videoRef.current.srcObject = stream;
+      setMode('live');
     } catch (err) {
-      setError("Camera access denied or unavailable.");
-      console.error(err);
+      if (token !== attempt.current) return;
+      setMode('idle');
+      setError(err.name === 'NotAllowedError'
+        ? 'Camera permission was denied. Allow access in your browser and try again.'
+        : 'Camera unavailable. Use HTTPS or localhost and check that a camera is connected.');
     }
-  };
+  }
 
-  const stopCamera = () => {
-    if (videoRef.current && videoRef.current.srcObject) {
-      const tracks = videoRef.current.srcObject.getTracks();
-      tracks.forEach(track => track.stop());
-    }
-    setActive(false);
-    setResults(null);
-    
-    // Clear canvas
-    if (canvasRef.current) {
-      const ctx = canvasRef.current.getContext('2d');
-      ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
-    }
-  };
+  useEffect(() => () => {
+    attempt.current += 1;
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+  }, []);
 
-  // Processing Loop
   useEffect(() => {
-    let intervalId;
-    if (active) {
-      intervalId = setInterval(processFrame, 1500); // Check every 1.5s
+    if (!active) return;
+    const controller = new AbortController();
+    const token = attempt.current;
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('2d');
+    let timer;
+    const next = () => {
+      if (!controller.signal.aborted && token === attempt.current) timer = setTimeout(scan, 1500);
+    };
+
+    async function scan() {
+      if (token !== attempt.current) return;
+      const video = videoRef.current;
+      if (!video?.videoWidth || video.readyState < 2 || !context) return next();
+      const width = video.videoWidth;
+      const height = video.videoHeight;
+      canvas.width = width;
+      canvas.height = height;
+      try {
+        context.drawImage(video, 0, 0, width, height);
+        const response = await axios.post(`${API}/detect`, { image: canvas.toDataURL('image/jpeg', 0.8) },
+          { signal: controller.signal, timeout: 15000 });
+        if (response.data?.success !== true || !Array.isArray(response.data.items)) throw new Error('Invalid response');
+        if (controller.signal.aborted || token !== attempt.current) return;
+        setFrame(response.data);
+        setError('');
+      } catch {
+        if (controller.signal.aborted || token !== attempt.current) return;
+        setFrame(null);
+        setError('Can’t reach the detector. Check that the detection API is running. Retrying automatically.');
+      } finally {
+        next();
+      }
     }
-    return () => clearInterval(intervalId);
+    next();
+    return () => {
+      controller.abort();
+      clearTimeout(timer);
+    };
   }, [active]);
 
-  const processFrame = async () => {
-    if (!videoRef.current || !canvasRef.current || isProcessing) return;
-    
-    const video = videoRef.current;
-    if (video.videoWidth === 0) return;
-
-    // Set canvas dimensions
-    canvasRef.current.width = video.videoWidth;
-    canvasRef.current.height = video.videoHeight;
-    
-    const ctx = canvasRef.current.getContext('2d');
-    // Draw current frame to offscreen canvas to get base64
-    const offscreenCanvas = document.createElement('canvas');
-    offscreenCanvas.width = video.videoWidth;
-    offscreenCanvas.height = video.videoHeight;
-    const offCtx = offscreenCanvas.getContext('2d');
-    offCtx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
-    
-    const base64Image = offscreenCanvas.toDataURL('image/jpeg', 0.8);
-
-    try {
-      // We assume backend is running on the same network or localhost:8000
-      // If deployed, this should be the actual API URL.
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-      const response = await axios.post(`${API_URL}/detect`, { image: base64Image });
-      
-      setResults(response.data);
-      drawBoundingBoxes(response.data.items, video.videoWidth, video.videoHeight);
-    } catch (err) {
-      console.error("Detection error:", err);
-    }
-  };
-
-  const drawBoundingBoxes = (items, vw, vh) => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, vw, vh);
-
-    if (!items || items.length === 0) return;
-
-    items.forEach(item => {
-      const [x1, y1, x2, y2] = item.box;
-      const { category, label, confidence } = item;
-      
-      // Determine color
-      let color = '#ffb142';
-      if (category === 'Biodegradable') color = '#50c878';
-      if (category === 'Non-Biodegradable') color = '#ff6b6b';
-
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 3;
-      
-      // Since video is mirrored in CSS (transform: scaleX(-1)), we need to mirror coordinates on canvas
-      const mirroredX1 = vw - x2;
-      
-      ctx.strokeRect(mirroredX1, y1, x2 - x1, y2 - y1);
-      
-      // Draw Label Background
-      ctx.fillStyle = color;
-      ctx.font = '16px Outfit';
-      const text = `${label} ${(confidence * 100).toFixed(0)}%`;
-      const textWidth = ctx.measureText(text).width;
-      ctx.fillRect(mirroredX1, y1 - 25, textWidth + 10, 25);
-      
-      // Draw text
-      ctx.fillStyle = '#fff';
-      ctx.fillText(text, mirroredX1 + 5, y1 - 7);
-    });
-  };
+  const dimensions = frame?.image_size || (videoSize ? [videoSize.width, videoSize.height] : []);
+  const items = results?.items || [];
+  const status = demo ? 'Demo mode' : active ? (error ? 'Reconnecting' : 'Camera live') : mode === 'starting' ? 'Connecting' : 'Standby';
 
   return (
-    <div className="app-container">
-      <header className="header">
-        <h1 className="text-gradient">EcoVision AI</h1>
-        <Zap color="#66fcf1" size={28} />
+    <div className="site">
+      <header className="topbar">
+        <div className="shell topbar-inner">
+          <div className="brand"><span className="brand-mark"><Recycle size={21} /></span><span>EcoVision <b>AI</b></span></div>
+          <a href="#guide" className="guide-link"><CircleHelp size={16} /> <span>Sorting guide</span></a>
+        </div>
       </header>
-
-      <main className="main-content">
-        <section className="camera-section glass-panel">
-          <div className="video-container">
-            <video 
-              ref={videoRef} 
-              autoPlay 
-              playsInline 
-              muted 
-              className="video-feed"
-              style={{ display: active ? 'block' : 'none' }}
-            />
-            <canvas ref={canvasRef} className="overlay-canvas" />
-            
-            {!active && (
-              <div className="loading-overlay" style={{ background: 'rgba(0,0,0,0.5)' }}>
-                <Camera size={48} color="#66fcf1" />
-                <p>Start camera to scan waste</p>
-              </div>
-            )}
-            
-            {error && (
-              <div className="loading-overlay" style={{ background: 'rgba(255,0,0,0.2)' }}>
-                <AlertCircle size={48} color="#ff6b6b" />
-                <p>{error}</p>
-              </div>
-            )}
-          </div>
-
-          <div className="camera-controls">
-            {!active ? (
-              <button className="btn-primary" onClick={startCamera}>
-                <Play size={20} /> Start Scan
-              </button>
-            ) : (
-              <button className="btn-danger" onClick={stopCamera}>
-                <Square size={20} /> Stop Scan
-              </button>
-            )}
-          </div>
+      <main className="shell">
+        <section className="intro" aria-labelledby="page-title">
+          <p className="eyebrow"><span /> SMART WASTE CLASSIFICATION</p>
+          <h1 id="page-title">Sort waste <em>smarter.</em></h1>
+          <p className="intro-copy">Point your camera at waste to tell biodegradable and non-biodegradable items apart in real time.</p>
         </section>
 
-        <section className="results-section glass-panel">
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 600 }}>Live Analysis</h2>
-          
-          <AnimatePresence>
-            {results && results.mixed_waste && (
-              <motion.div 
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                className="status-card mixed-alert"
-              >
-                <div className="status-icon">
-                  <AlertCircle size={32} color="var(--mixed-color)" />
-                </div>
-                <div className="status-info">
-                  <h3 style={{ color: 'var(--mixed-color)' }}>Mixed Waste Detected!</h3>
-                  <p>Please separate biodegradable and non-biodegradable items.</p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <AnimatePresence>
-            {results && results.detected_bio?.length > 0 && (
-              <motion.div 
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="status-card bio-status"
-              >
-                <div className="status-icon">
-                  <Leaf size={28} color="var(--bio-color)" />
-                </div>
-                <div className="status-info">
-                  <h3 style={{ color: 'var(--bio-color)' }}>Biodegradable</h3>
-                  <p>{results.detected_bio.join(', ').replace(/_/g, ' ')}</p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <AnimatePresence>
-            {results && results.detected_nonbio?.length > 0 && (
-              <motion.div 
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="status-card nonbio-status"
-              >
-                <div className="status-icon">
-                  <Trash2 size={28} color="var(--nonbio-color)" />
-                </div>
-                <div className="status-info">
-                  <h3 style={{ color: 'var(--nonbio-color)' }}>Non-Biodegradable</h3>
-                  <p>{results.detected_nonbio.join(', ').replace(/_/g, ' ')}</p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {results && results.items?.length > 0 && (
-            <div className="detection-list">
-              <h4 style={{ color: 'var(--text-primary)', marginTop: '1rem', fontSize: '0.9rem', textTransform: 'uppercase' }}>Detected Objects</h4>
-              {results.items.map((item, i) => (
-                <div className="detection-item" key={i}>
-                  <span className="item-name">{item.label.replace(/_/g, ' ')}</span>
-                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.8rem', color: item.category === 'Biodegradable' ? 'var(--bio-color)' : 'var(--nonbio-color)' }}>
-                      {item.category}
-                    </span>
-                    <span className="item-conf">{(item.confidence * 100).toFixed(0)}%</span>
-                  </div>
-                </div>
-              ))}
+        <div className="workspace">
+          <section className="panel scanner" aria-labelledby="scanner-title">
+            <div className="panel-head">
+              <div className="panel-heading"><span className="panel-icon"><ScanLine size={21} /></span>
+                <div><h2 id="scanner-title">Waste scanner</h2><p>Live camera and detection overlay</p></div>
+              </div>
+              <span className={`status ${active && !error ? 'live' : ''} ${demo ? 'is-demo' : ''}`}><i />{status}</span>
             </div>
-          )}
-          
-          {(!results || results.items?.length === 0) && active && (
-            <div style={{ textAlign: 'center', padding: '2rem 0', color: 'var(--text-primary)', opacity: 0.7 }}>
-              <p>Scanning for waste items...</p>
+            <div className="preview">
+              <div className="preview-top"><span><span className="feed-dot" /> {demo ? 'SAMPLE FRAME' : 'CAMERA VIEW'}</span><span>{demo ? 'SIMULATED' : '01 / LIVE FEED'}</span></div>
+              <div className="preview-body">
+                <div className="live-frame" hidden={!active} style={{ aspectRatio: videoSize ? `${videoSize.width} / ${videoSize.height}` : '4 / 3' }}>
+                  <video ref={videoRef} autoPlay playsInline muted aria-label="Live camera"
+                    onLoadedMetadata={(event) => {
+                      const video = event.currentTarget;
+                      if (!video.videoWidth) return;
+                      const facing = streamRef.current?.getVideoTracks()[0]?.getSettings().facingMode;
+                      setVideoSize({ width: video.videoWidth, height: video.videoHeight, mirrored: facing === 'user' });
+                    }}
+                    className={videoSize?.mirrored ? 'mirror' : ''} />
+                  <Boxes items={frame?.items} width={dimensions[0]} height={dimensions[1]} mirrored={videoSize?.mirrored} />
+                </div>
+                {demo && <DemoScene />}
+                {!active && !demo && <div className="standby">
+                  <div className="focus-frame"><Camera size={31} strokeWidth={1.5} /></div>
+                  <strong>{mode === 'starting' ? 'Connecting to camera' : 'Camera is off'}</strong>
+                  <p>{mode === 'starting' ? 'Allow camera access when your browser asks.' : API ? 'Start a scan to see what belongs in each group.' : 'Try the demo to see how waste is sorted.'}</p>
+                </div>}
+              </div>
             </div>
-          )}
+            {error && <p className="error" role="alert"><AlertTriangle size={17} />{error}</p>}
+            <div className="controls">
+              {active || mode === 'starting'
+                ? <button type="button" className="button button-stop" onClick={reset}><Square size={16} />{active ? 'Stop scan' : 'Cancel'}</button>
+                : <button type="button" className="button button-primary" disabled={!API} onClick={startCamera}><Camera size={18} />Start scan</button>}
+              <button type="button" className="button button-secondary" onClick={() => { reset(); if (!demo) setMode('demo'); }}><FlaskConical size={17} />{demo ? 'Exit demo' : 'Try demo'}</button>
+            </div>
+            <p className="scanner-note">{demo ? 'Sample results only. No camera or detection API is used.' : !API ? 'Live detection is not connected on this site. Try the sample demo.' : 'Live scanning sends camera frames to the configured detection API.'}</p>
+          </section>
+
+          <section className="panel analysis" aria-labelledby="analysis-title">
+            <div className="panel-head">
+              <div className="panel-heading"><span className="panel-icon"><ArrowDownRight size={21} /></span>
+                <div><h2 id="analysis-title">Scan results</h2><p>{demo ? 'Simulated results' : 'Updates with each detection'}</p></div>
+              </div>
+            </div>
+            {results?.mixed_waste && <div className="mixed" role="status"><AlertTriangle size={18} /><div><strong>Mixed waste detected</strong><p>Separate the two categories before disposal.</p></div></div>}
+            <div className="categories">
+              <Category category={BIO} labels={results?.detected_bio || []} />
+              <Category category={NONBIO} labels={results?.detected_nonbio || []} />
+            </div>
+            <div className="detections">
+              <h3>Detected objects <span>{items.length}</span></h3>
+              {items.length ? <ul>{items.map((item, index) => (
+                <li key={index}><span className={`item-dot ${kind(item.category)}`} /><div><strong>{format(item.label)}</strong><small>{item.category}</small></div><span className="confidence">{percent(item.confidence) || (demo ? 'Sample' : '—')}</span></li>
+              ))}</ul> : <p className="empty" role="status">{error && active ? 'Waiting for the detector to reconnect.' : active ? (results ? 'No objects detected. Try centering one item in the frame.' : 'Waiting for the first camera frame…') : API ? 'Start a scan or try the demo to see results here.' : 'Try the demo to see sample results here.'}</p>}
+            </div>
+          </section>
+        </div>
+        <section id="guide" className="sorting-guide" aria-labelledby="guide-title">
+          <h2 id="guide-title">Sorting guide</h2>
+          <div><Leaf size={18} /><p><strong>Biodegradable</strong><span>Food scraps and dry leaves break down naturally.</span></p></div>
+          <div><Trash2 size={18} /><p><strong>Non-biodegradable</strong><span>Plastic and glass don’t break down quickly. Check local recycling rules.</span></p></div>
         </section>
       </main>
+      <footer className="shell footer"><span>ECOVISION AI</span><span>Check local rules before disposing of waste.</span></footer>
     </div>
   );
 }
-
-export default App;

@@ -101,6 +101,14 @@ To preview the React UI with simulated detections:
 
 ---
 
+### Deploy the frontend on Vercel
+
+Import this repository as a Vite project, set **Root Directory** to `frontend`, and use the default Vite build settings (`npm run build`, output `dist`) with Node.js 22.12 or newer. **Try demo** works without a backend or camera permission, and shows simulated results only.
+
+To enable **Start scan** on the deployed site, run the existing FastAPI detector on a separate HTTPS host, set `VITE_API_URL` in Vercel to that host (without `/detect`), and redeploy. Camera frames will go to that API for classification. For local development the default URL is `http://localhost:8000`.
+
+---
+
 ### Option 3: Standalone OpenCV Camera Detector (with Audio Alarm)
 
 Runs locally using OpenCV, draws bounding boxes, and plays `alarm.mp3` when both biodegradable and non-biodegradable items appear together.
