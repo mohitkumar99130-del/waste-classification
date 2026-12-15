@@ -1,0 +1,161 @@
+{
+  "shipped": {
+    "groups": {
+      "val": {
+        "empty": {
+          "n": 2,
+          "alerts": 0,
+          "grounded_alerts": 0
+        },
+        "mixed": {
+          "n": 7,
+          "alerts": 0,
+          "grounded_alerts": 0
+        },
+        "non_only": {
+          "n": 1,
+          "alerts": 0,
+          "grounded_alerts": 0
+        },
+        "bio_only": {
+          "n": 8,
+          "alerts": 0,
+          "grounded_alerts": 0
+        }
+      },
+      "extra": {
+        "mixed": {
+          "n": 7,
+          "alerts": 0,
+          "grounded_alerts": 0
+        }
+      },
+      "fresh": {
+        "bio_only": {
+          "n": 1,
+          "alerts": 0,
+          "grounded_alerts": 0
+        },
+        "mixed": {
+          "n": 10,
+          "alerts": 0,
+          "grounded_alerts": 0
+        }
+      },
+      "control": {
+        "non_waste": {
+          "n": 7,
+          "alerts": 0,
+          "grounded_alerts": 0
+        }
+      }
+    },
+    "regions": {
+      "val": {
+        "small_bio": 25,
+        "small_bio_hits": 0,
+        "prior_misses": 46,
+        "matched_reference": 21,
+        "recovered_reference": 0
+      },
+      "extra": {
+        "small_bio": 4,
+        "small_bio_hits": 0
+      },
+      "fresh": {
+        "small_bio": 13,
+        "small_bio_hits": 0
+      },
+      "control": {
+        "small_bio": 0,
+        "small_bio_hits": 0
+      }
+    },
+    "first_http_ms": 1049.1353919999256,
+    "warm_http_p50_p95_ms": [
+      404.8838664999721,
+      1010.6930937998527
+    ],
+    "non_waste_with_any_material": 2
+  },
+  "targeted": {
+    "groups": {
+      "val": {
+        "empty": {
+          "n": 2,
+          "alerts": 0,
+          "grounded_alerts": 0
+        },
+        "mixed": {
+          "n": 7,
+          "alerts": 6,
+          "grounded_alerts": 1
+        },
+        "non_only": {
+          "n": 1,
+          "alerts": 0,
+          "grounded_alerts": 0
+        },
+        "bio_only": {
+          "n": 8,
+          "alerts": 3,
+          "grounded_alerts": 0
+        }
+      },
+      "extra": {
+        "mixed": {
+          "n": 7,
+          "alerts": 5,
+          "grounded_alerts": 2
+        }
+      },
+      "fresh": {
+        "bio_only": {
+          "n": 1,
+          "alerts": 1,
+          "grounded_alerts": 0
+        },
+        "mixed": {
+          "n": 10,
+          "alerts": 10,
+          "grounded_alerts": 4
+        }
+      },
+      "control": {
+        "non_waste": {
+          "n": 7,
+          "alerts": 0,
+          "grounded_alerts": 0
+        }
+      }
+    },
+    "regions": {
+      "val": {
+        "small_bio": 25,
+        "small_bio_hits": 0,
+        "prior_misses": 46,
+        "matched_reference": 21,
+        "recovered_reference": 1
+      },
+      "extra": {
+        "small_bio": 4,
+        "small_bio_hits": 0
+      },
+      "fresh": {
+        "small_bio": 13,
+        "small_bio_hits": 0
+      },
+      "control": {
+        "small_bio": 0,
+        "small_bio_hits": 0
+      }
+    },
+    "first_http_ms": 1020.3709899999467,
+    "warm_http_p50_p95_ms": [
+      403.5727614999587,
+      910.2853464999265
+    ],
+    "non_waste_with_any_material": 7
+  },
+  "checkpoint_sha256": "f685a6db2e3e07f78960cbd077fc9fb2beb943a408df45fb9f48de162dd852d1"
+}

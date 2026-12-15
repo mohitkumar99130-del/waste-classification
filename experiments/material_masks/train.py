@@ -76,7 +76,19 @@ def train(data, out, targeted=False):
     opt = torch.optim.AdamW(net.parameters(), lr=0.0015)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps, eta_min=0.00015)
     weights = torch.tensor([0.35, 1.0, 1.6])
-    for step in range(steps):
+    resume = out / "targeted-resume.pt"
+    start = 0
+    if targeted and resume.exists():
+        state = torch.load(resume, map_location="cpu", weights_only=True)
+        if state["rows"] != rows:
+            raise ValueError("Training manifest changed since checkpoint")
+        net.load_state_dict(state["net"])
+        opt.load_state_dict(state["opt"])
+        schedule.load_state_dict(state["schedule"])
+        rng.bit_generator.state = state["rng"]
+        torch.set_rng_state(state["torch_rng"])
+        start = state["step"]
+    for step in range(start, steps):
         images = []
         targets = []
         for _ in range(4):
@@ -122,8 +134,16 @@ def train(data, out, targeted=False):
         opt.step()
         schedule.step()
         if (step + 1) % 50 == 0:
+            if targeted:
+                partial = resume.with_suffix(".partial")
+                torch.save(dict(rows=rows, net=net.state_dict(), opt=opt.state_dict(),
+                                schedule=schedule.state_dict(), rng=rng.bit_generator.state,
+                                torch_rng=torch.get_rng_state(), step=step+1), partial)
+                partial.replace(resume)
             print(step + 1, float(loss.detach()), flush=True)
     torch.save(net.eval().state_dict(), out / "material.pt")
+    if targeted:
+        resume.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

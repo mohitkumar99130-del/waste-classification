@@ -27,14 +27,13 @@ for variant in shipped 384 768; do
 done
 uv run --frozen python -m experiments.material_masks.summary
 uv run --frozen python -m experiments.material_masks.diagnose "$DATA"
-uv run --frozen python -m experiments.material_masks.train "$DATA" "$RUN/targeted" --targeted
 for variant in shipped targeted; do
   uv run --frozen python -m experiments.material_masks.evaluate "$DATA" "$variant" --followup
 done
 uv run --frozen python -m experiments.material_masks.compare
 ```
 
-The uniform-sampling checkpoint is included. The targeted training command above must finish locally to produce the second checkpoint. The original executor disconnected before that fit or its follow-up scoring could be verified. Evaluation rewrites result JSON files. To retrain separately into temporary directories:
+Both final checkpoints are included. The targeted fit completed 1,200 updates. See results/comparison.json for the matched evaluation. Evaluation rewrites result JSON files. To retrain separately into temporary directories:
 
 ```bash
 uv run --frozen python -m experiments.material_masks.train "$DATA" /tmp/material-uniform-fit

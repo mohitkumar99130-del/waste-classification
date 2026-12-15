@@ -1,0 +1,217 @@
+[
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/background/2024-03-12_16%3A48%3A15.583574.png",
+    "shipped_ms": 322.6205419998678,
+    "targeted_ms": 565.5138910001369
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/background/2024-03-17_20%3A22%3A46.711323.png",
+    "shipped_ms": 358.07934700005717,
+    "targeted_ms": 470.22053900013816
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-03_13%3A09%3A12.277663.png",
+    "shipped_ms": 387.92887599993264,
+    "targeted_ms": 497.710035999944
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-08_07%3A21%3A44.537481.png",
+    "shipped_ms": 581.7272529998263,
+    "targeted_ms": 523.2062179998138
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-12_07%3A58%3A30.226354.png",
+    "shipped_ms": 364.5201649999308,
+    "targeted_ms": 431.1441140000625
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-16_23%3A07%3A04.285843.png",
+    "shipped_ms": 337.4248169998282,
+    "targeted_ms": 480.9659359998477
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-17_20%3A23%3A49.640150.png",
+    "shipped_ms": 389.1353890001028,
+    "targeted_ms": 428.08435299980374
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-22_08%3A36%3A36.169810.png",
+    "shipped_ms": 421.76589799987596,
+    "targeted_ms": 526.7767539999113
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-24_12%3A19%3A18.256154.png",
+    "shipped_ms": 273.75355900016984,
+    "targeted_ms": 418.8174479997997
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-27_11%3A29%3A29.329637.png",
+    "shipped_ms": 407.71945399978904,
+    "targeted_ms": 618.9072800000304
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-01_10%3A47%3A41.976568.png",
+    "shipped_ms": 377.9104669999924,
+    "targeted_ms": 534.990783000012
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-02_13%3A02%3A14.064864.png",
+    "shipped_ms": 405.8183659999486,
+    "targeted_ms": 761.8058400000791
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-09_13%3A01%3A07.710463.png",
+    "shipped_ms": 577.0250499999747,
+    "targeted_ms": 401.0431439999138
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-12_19%3A35%3A28.208736.png",
+    "shipped_ms": 375.5733699999837,
+    "targeted_ms": 538.5758800000531
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-13_10%3A05%3A51.042451.png",
+    "shipped_ms": 435.31035499995596,
+    "targeted_ms": 467.03340299995943
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-14_07%3A21%3A34.421833.png",
+    "shipped_ms": 298.44067299995913,
+    "targeted_ms": 429.4648029999735
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-15_08%3A40%3A22.001380.png",
+    "shipped_ms": 276.5038980001009,
+    "targeted_ms": 492.97207199992954
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-29_15%3A03%3A05.253159.png",
+    "shipped_ms": 369.74425499988683,
+    "targeted_ms": 549.0209600000071
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-01-18_12%3A01%3A57.516756.png",
+    "shipped_ms": 409.32089300008556,
+    "targeted_ms": 640.4277879998972
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-01-18_20%3A18%3A01.377912.png",
+    "shipped_ms": 384.4095140000263,
+    "targeted_ms": 629.559572999824
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-01-19_11%3A10%3A22.140047.png",
+    "shipped_ms": 462.5400330000957,
+    "targeted_ms": 616.36898200004
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-01-25_08%3A23%3A11.339114.png",
+    "shipped_ms": 321.0481180001352,
+    "targeted_ms": 421.6419780000251
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-02-05_08%3A29%3A21.388740.png",
+    "shipped_ms": 377.4319450001258,
+    "targeted_ms": 603.9071989998774
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-02-05_13%3A55%3A36.223946.png",
+    "shipped_ms": 271.9492980002087,
+    "targeted_ms": 485.6955039999775
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-02-05_13%3A55%3A52.256584.png",
+    "shipped_ms": 385.4461450000599,
+    "targeted_ms": 703.8595009998971
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/organic/2024-03-30_07%3A13%3A39.237652.png",
+    "shipped_ms": 2156.737434000206,
+    "targeted_ms": 1224.843225000086
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-06_12%3A16%3A05.353701.png",
+    "shipped_ms": 631.602359999988,
+    "targeted_ms": 1010.8341210000162
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-18_12%3A56%3A08.733121.png",
+    "shipped_ms": 944.5940250000149,
+    "targeted_ms": 606.6158230000838
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-28_13%3A26%3A29.431939.png",
+    "shipped_ms": 501.9839389999561,
+    "targeted_ms": 832.850937999865
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-20_10%3A20%3A18.837824.png",
+    "shipped_ms": 681.6157060000023,
+    "targeted_ms": 884.9150210000971
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-19_08%3A14%3A07.122498.png",
+    "shipped_ms": 1005.2882899999531,
+    "targeted_ms": 745.9992340000099
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-11_13%3A15%3A40.056518.png",
+    "shipped_ms": 669.2417419999401,
+    "targeted_ms": 1026.752604999956
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-10_09%3A52%3A59.444429.png",
+    "shipped_ms": 1468.8021930001014,
+    "targeted_ms": 733.5102880001614
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-04_11%3A40%3A02.560248.png",
+    "shipped_ms": 1131.669761000012,
+    "targeted_ms": 686.8914780000068
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-23_17%3A55%3A25.031429.png",
+    "shipped_ms": 362.4699189999774,
+    "targeted_ms": 748.859105000065
+  },
+  {
+    "path": "TUW_2024-SmartTrashCan_Organic_Waste_Dataset/images/non-organic/2024-03-30_17%3A12%3A59.404632.png",
+    "shipped_ms": 732.2976829998424,
+    "targeted_ms": 1067.943471000035
+  },
+  {
+    "path": "astronaut.png",
+    "shipped_ms": 734.6402810001109,
+    "targeted_ms": 1124.9700650000705
+  },
+  {
+    "path": "brick.png",
+    "shipped_ms": 357.73444599999493,
+    "targeted_ms": 1046.2024800001473
+  },
+  {
+    "path": "camera.png",
+    "shipped_ms": 718.2529039998826,
+    "targeted_ms": 942.4849649999487
+  },
+  {
+    "path": "clock.png",
+    "shipped_ms": 388.09389099992586,
+    "targeted_ms": 678.1744939999044
+  },
+  {
+    "path": "coffee.png",
+    "shipped_ms": 590.4499490000035,
+    "targeted_ms": 682.2731400000066
+  },
+  {
+    "path": "grass.png",
+    "shipped_ms": 456.41297399993164,
+    "targeted_ms": 985.5961109999498
+  },
+  {
+    "path": "gravel.png",
+    "shipped_ms": 431.28571400006877,
+    "targeted_ms": 1192.4598390000938
+  }
+]
