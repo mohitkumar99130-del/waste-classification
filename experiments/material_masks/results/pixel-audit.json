@@ -1,0 +1,71 @@
+{
+  "train": {
+    "pixel_confusion_truth_rows": [
+      [
+        6954897,
+        97723,
+        17881
+      ],
+      [
+        166886,
+        2417255,
+        151665
+      ],
+      [
+        31282,
+        223174,
+        224293
+      ]
+    ],
+    "counts": {
+      "class_1_correct_above_pixel_cutoff": 1724038,
+      "class_2_correct_above_pixel_cutoff": 0
+    }
+  },
+  "val": {
+    "pixel_confusion_truth_rows": [
+      [
+        3856029,
+        92265,
+        23980
+      ],
+      [
+        101843,
+        1189867,
+        166601
+      ],
+      [
+        30469,
+        212851,
+        298063
+      ]
+    ],
+    "counts": {
+      "class_1_correct_above_pixel_cutoff": 474578,
+      "class_2_correct_above_pixel_cutoff": 889
+    }
+  },
+  "extra": {
+    "pixel_confusion_truth_rows": [
+      [
+        1283440,
+        16341,
+        498
+      ],
+      [
+        21321,
+        793253,
+        101668
+      ],
+      [
+        2326,
+        71320,
+        32265
+      ]
+    ],
+    "counts": {
+      "class_1_correct_above_pixel_cutoff": 473350,
+      "class_2_correct_above_pixel_cutoff": 1
+    }
+  }
+}
